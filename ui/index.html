@@ -19,7 +19,7 @@
 <aside>
 <header><img src="art/news.png" alt="What's new"></header>
 <div class="news">
-<div class="row date"><strong id="latest"></strong><time></time></div>
+<div class="row date"><button id="latest" title="Select this release"></button><time></time></div>
 <button id="court" aria-label="Show next home court">
 <img id="photo" alt=""><span><img alt="" id="badge"><b id="caption"></b></span><i>›</i>
 </button>
@@ -50,7 +50,7 @@
 <h3>Private game updates</h3>
 <p id="source"></p>
 <div class="row tools"><button data-action="folder">Choose folder</button><button data-action="check">Check now</button><button data-action="disconnect">Disconnect</button></div>
-<p class="hint">New signed releases are added on startup and every 15 minutes while the launcher is open. Older versions stay available.</p>
+<p class="hint" id="schedule">New signed releases are added on startup and every 15 minutes while the launcher is open. Older versions stay available.</p>
 <div class="row"><small id="appVersion"></small><button class="yellow" id="done">Done</button></div>
 </section>
 <section id="release" hidden><div id="fullnotes"></div><button id="allversions" class="yellow">Browse versions</button></section>

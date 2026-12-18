@@ -1,6 +1,6 @@
 {
   "name": "dooramp-95-launcher",
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.2",
   "private": true,
   "description": "Offline version library for Dooramp '95",
   "author": "bennybucketsdoo",
@@ -13,7 +13,8 @@
     "dist": "npm run build && electron-builder --win nsis portable --x64 --publish never"
   },
   "build": {
-    "publish": null, "appId": "com.bennybucketsdoo.dooramp95.launcher",
+    "publish": null,
+    "appId": "com.bennybucketsdoo.dooramp95.launcher",
     "productName": "Dooramp '95 Launcher",
     "files": [
       "out/**/*",
@@ -41,7 +42,8 @@
     },
     "nsis": {
       "artifactName": "Dooramp95-Setup-${version}.exe",
-      "packElevateHelper": false, "oneClick": true,
+      "packElevateHelper": false,
+      "oneClick": true,
       "perMachine": false,
       "deleteAppDataOnUninstall": false
     },

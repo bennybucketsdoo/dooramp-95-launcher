@@ -1,11 +1,11 @@
-# Dooramp ’95 Launcher • Alpha 1
+# Dooramp ’95 Launcher • Alpha 2
 
 ## Send a copy to a friend
 
 Send **one file** from `dist`. The portable edition is the simplest choice.
 
-- **Dooramp95-Portable-1.0.0-alpha.1.exe** runs without installation. Allow time for extraction, particularly on the first run.
-- **Dooramp95-Setup-1.0.0-alpha.1.exe** installs into the current Windows account and creates an app shortcut.
+- **Dooramp95-Portable-1.0.0-alpha.2.exe** runs without installation. Allow time for extraction, particularly on the first run.
+- **Dooramp95-Setup-1.0.0-alpha.2.exe** installs into the current Windows account and creates an app shortcut.
 
 Both are Windows x64 builds. Both include every game in this release. The game runs locally in embedded Chromium. Testers need no GitHub login, browser, server, Node installation or DOS files. The executable files are unsigned. Windows may display a publisher warning. Share through a trusted private channel. Recipients can copy the playable files, so share only with intended testers.
 
@@ -23,6 +23,18 @@ The launcher remembers the selected game, display preferences and menu sound pre
 **Remove** takes a version out of the playable list and retains the offline payload and profile. **Install** restores access. **Reset settings** clears only the chosen game's local storage after confirmation. **Show file** locates the selected file. A portable build extracts bundled files into a temporary folder while running.
 
 **Import HTML or ZIP** accepts a trusted standalone HTML file or the official play and website ZIP packages. Use the playable package when sharing. A recognized game selects its existing entry. Other imports appear in Experimental with a short hash ID. Never run unknown HTML. Imported builds are sandboxed and blocked from ordinary network and file access.
+
+## Automatic build discovery on the owner PC
+
+The Windows account used to develop the game has a local owner profile. On startup it scans the game repository, Play, Release and each immediate release folder. The scan repeats every 10 seconds while the launcher is idle and when it regains focus. Use **Settings → Check now** for an immediate scan. The same screen shows GitHub check status. GitHub checks run on startup and every five minutes while the launcher is idle. After an offline period, the next successful check catches up.
+
+The launcher reads Git tags and branch heads using a separate bare mirror in the user profile. It uses Git for Windows and the existing Git Credential Manager login for bennybucketsdoo. No checkout, writes to the game project, repository token or remote publication is required. It loads playable HTML from the tagged commit or branch tip. A commit with source only still needs a standalone game build.
+
+**Versions → Show development builds** reveals alphas, betas and Experimental. Untagged builds also appear at the top of the dropdown with short content hashes. The launcher keeps different builds with the same version number and ignores duplicate copies. Giving a local build a new tag preserves its existing game profile. Deliberately removed versions stay removed. The home page highlights the latest named release visible under your filter. Click the yellow version in What's New to select it. Updating the list leaves your last selection alone.
+
+Only the owner PC has `%APPDATA%\\dooramp-95-launcher\\owner.json`. Its fields are `project` (absolute path to the game checkout) and `github` (true or false). Move this file out of the profile with the launcher closed to turn off both sources. To change computers, recreate it with the correct local path, install Git for Windows in its default folder and sign in to Git Credential Manager as bennybucketsdoo. Never distribute your user profile.
+
+**Private distribution remains separate.** Local and untagged previews stay on the owner PC. Use Refresh Games to publish official tagged game updates to the private folder. A newly downloaded launcher includes the 30 tags available at packaging time plus the Summit and jersey variants. Friends receive only bundled versions, manually imported games and any signed releases they choose to sync. They never need a GitHub login.
 
 ## Send new games privately
 
@@ -44,7 +56,7 @@ Use Windows x64, Git, Node.js 24 with npm and a private checkout. The bundled re
 ```powershell
 npm ci
 npm run build
-node --test tools/library.test.mjs
+node --test tools/library.test.mjs tools/sync.test.mjs
 node tools/preferences.test.mjs
 node tools/test.mjs --all
 npm run dist
@@ -52,7 +64,7 @@ node tools/test.mjs --packaged --all
 Get-FileHash -Algorithm SHA256 -Path dist/*.exe
 ```
 
-For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.2` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
+For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.3` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
 
 For local game integration without GitHub, use `node tools/bundle.mjs "../Dooramp live 95"`, then `node tools/publish.mjs "Private Updates"` on the owner PC. A release catalog records version ID, channel, date, changelog, filename, byte length, SHA-256 and commit. A detached Ed25519 signature covers the exact catalog bytes. The publisher refuses missing historical entries and changed files. Each new standalone release needs its own ID. Bundling refreshes the next installer; rebuilding is optional for existing testers connected to the feed.
 

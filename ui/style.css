@@ -40,7 +40,7 @@ header img{height:1em}
 .news{display:flex;flex-flow:column;flex:1;padding:1.25cqw 2cqw 1.95cqw;gap:1.15cqw}
 .row,footer,.bevel,.setting{display:flex;align-items:center;justify-content:space-between}
 .date{color:var(--ice);font:700 1.3cqw Consolas,monospace}
-.date strong{color:var(--gold);font-size:1.3em;font-style:italic}
+.date #latest{color:var(--gold);font-size:1.3em;font-style:italic}
 #court{aspect-ratio:1.69;position:relative;overflow:hidden;border:2px solid #02071a;box-shadow:0 0 0 1px var(--line);background:#081631}
 #photo{width:100%;position:absolute;top:-4%;left:0}
 #court span{display:flex;align-items:center;gap:.6cqw;position:absolute;left:0;bottom:0;padding:.32cqw 1.65cqw .32cqw .55cqw;background:#07132d;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);font:italic 700 1.27cqw Consolas,monospace;text-transform:uppercase}
@@ -90,3 +90,7 @@ small,.hint{color:var(--ice)}
 #toast{position:fixed;inset:auto 2% 6% auto;margin:0;background:#061533;color:var(--milk);padding:.9em 1.4em;border:1px solid var(--line);border-left:5px solid var(--gold);max-width:70vw;box-shadow:3px 4px #01061b;pointer-events:none}
 @media(max-height:530px){dialog section{padding:.6em 1em 1em}#options{gap:.5em}.split{height:54vh}.detail{gap:.4em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.pick select.long{text-overflow:ellipsis} #source{font-size:.91em}.date #latest{max-width:64%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+
+.date #latest{font-weight:800;border-bottom:1px dashed #ffca36}.date #latest:hover{border-bottom-style:solid}.pick select.long{font-size:1.94cqw} #list button{overflow-wrap:anywhere;word-break:normal} #list button span{flex-shrink:0}

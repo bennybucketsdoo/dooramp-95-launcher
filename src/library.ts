@@ -22,6 +22,8 @@ interface Entry {
   file: string
   changelog: string
   commit?: string
+  preview?: boolean
+  foundAt?: number
 }
 export interface Release extends Entry { installed: boolean }
 interface State { versions: Entry[], removed: string[] }
@@ -68,7 +70,7 @@ function verified(v: Entry, data: Buffer) {
 
 // Read only the two ZIP layouts shipped by the game. No extracted file paths,
 // ZIP64, nested archives, encryption, or allocation based on untrusted sizes.
-function zipGame(buf: Buffer): Buffer {
+export function zipGame(buf: Buffer): Buffer {
   const invalid = 'Choose the official play or website ZIP, or a standalone HTML file.'
   try {
     const end = buf.lastIndexOf(Buffer.from([80, 75, 5, 6]))
@@ -121,9 +123,13 @@ export class Library {
       : { versions: [], removed: [] }
     validate(this.state.versions)
     check(Array.isArray(this.state.removed), 'Invalid local library data.')
+    if(this.state.versions.some(v=>v.preview&&this.bundled.some(g=>g.sha256===v.sha256)))this.save(this.state)
   }
 
   private save(next: State) {
+    const released=new Map([...this.bundled,...next.versions.filter(v=>!v.preview)].map(g=>[g.sha256,g.id]))
+    const promoted=new Map(next.versions.filter(v=>v.preview&&released.has(v.sha256)).map(v=>[v.id,released.get(v.sha256)!]))
+    if(promoted.size)next={versions:next.versions.filter(v=>!promoted.has(v.id)),removed:next.removed.map(id=>promoted.get(id)||id)}
     const bytes = Buffer.from(JSON.stringify(next))
     check(bytes.length <= maxManifest, 'Local catalog size limit reached.')
     const temp = this.index + '.' + randomUUID()
@@ -141,7 +147,7 @@ export class Library {
     }
     return Array.from(entries.values(), v => ({ ...v, installed: !this.state.removed.includes(v.id) }))
       .sort((a, b) => channels.indexOf(a.channel) - channels.indexOf(b.channel) ||
-        b.id.localeCompare(a.id, 'en', { numeric: true }))
+        (b.foundAt||0)-(a.foundAt||0)||b.id.localeCompare(a.id, 'en', { numeric: true }))
   }
 
   private entry(id: string) {
@@ -185,6 +191,35 @@ export class Library {
     const temp = path + '.' + randomUUID()
     writeFileSync(temp, bytes, { flag: 'wx', flush: true })
     renameSync(temp, path)
+  }
+
+  // A local work-in-progress can become a tag later. Preserve its partition
+  // (keyed by digest), removal preference and all different builds.
+  discover(bytes:Buffer,date:string,notes:string,tag='',commit?:string):string|undefined {
+    if(!bytes.length||bytes.length>maxGame)return
+    const sha256=hash(bytes)
+    const games=this.list()
+    const same=games.find(v=>v.sha256===sha256)
+    if(same&&(!same.preview||!tag))return
+    const html=bytes.toString('utf8')
+    if(!/<canvas\b/i.test(html)||!/<script\b/i.test(html)||!/dooramp/i.test(html)||
+      !/<\/html>\s*$/i.test(html)||/<(?:script|link|img)\b[^>]*(src|href)\s*=\s*["'](?!data:)/i.test(html))return
+    const collision=games.find(v=>v.id.toLowerCase()===tag.toLowerCase())
+    const official=tag&&!collision
+    if(!official&&same)return
+    const embedded=html.match(/\bv(\d+\.\d+\.\d+(?:-(?:alpha|beta)\.[\d.]+)?)/i)?.[1]
+    const base=tag||(embedded?'v'+embedded.slice(0,44):'local')
+    const id=official?tag:base+'-build.'+sha256.slice(0,10)
+    const channel=!official?'experimental':/beta/i.test(id)?'beta':/alpha/i.test(id)?'alpha':/^v\d+\.\d+\.\d+$/.test(id)?'stable':'experimental'
+    const v={id,channel,date,size:bytes.length,sha256,file:id+'.html',changelog:notes.trim().slice(0,16384),commit,preview:!official,foundAt:official?undefined:Date.now()}
+    validate([v])
+    if(games.some(g=>g.id===id))throw Error('Build ID conflict')
+    this.cache(v,bytes)
+    this.save({
+      versions:[...this.state.versions.filter(g=>g.id!==same?.id),v],
+      removed:this.state.removed.map(old=>old===same?.id?id:old)
+    })
+    return id
   }
 
   importFile(path: string): string {

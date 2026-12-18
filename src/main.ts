@@ -1,3 +1,4 @@
+import { Discovery } from './discovery'
 import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, screen, session, shell } from 'electron'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -34,7 +35,7 @@ function snapshot(){
   const versions=library.list()
   const visible=versions.filter(v=>v.installed&&(prefs.dev||v.channel==='stable'))
   if(!visible.some(v=>v.id===prefs.selected)) prefs.selected=visible[0]?.id||''
-  return {versions,prefs,version:app.getVersion()}
+  return {versions,prefs,version:app.getVersion(),sources}
 }
 function restrict(w:BrowserWindow){
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}))
@@ -114,14 +115,71 @@ async function play(v:Release){
     }
   }catch(error){if(!w.isDestroyed())w.destroy();throw error}
 }
+const ownerFile=join(profile,'owner.json')
+let owner:Discovery|undefined
+let cloud=false
+let localBusy=false
+const sources={local:'',git:'',github:''}
+function openSources(){
+  if(!existsSync(ownerFile))return
+  try{
+    const config=JSON.parse(readFileSync(ownerFile,'utf8'))
+    if(typeof config.project!=='string'||!config.project)return
+    owner=new Discovery(library,config.project,join(profile,'release-mirror.git'))
+    cloud=config.github===true
+    sources.local='Checking local builds…'
+    if(cloud)sources.github='Checking GitHub…'
+  }catch{sources.local='Check owner.json'}
+}
+function reconcile(before:Release[],message=''){
+  const versions=library.list()
+  const previous=before.find(v=>v.id===prefs.selected)
+  if(previous&&!versions.some(v=>v.id===prefs.selected)){
+    const next=versions.find(v=>v.sha256===previous.sha256)
+    if(next){prefs.selected=next.id;save()}
+  }
+  const added=versions.filter(v=>v.installed&&!before.some(b=>b.id===v.id))
+  if(added.length){
+    const title=added.length===1?added[0].id:added.length+' builds'
+    notify('Added '+title+(added.some(v=>v.channel!=='stable')&&!prefs.dev?' • Enable development builds in Versions.':''))
+  }else if(message)notify(message)
+  return added.length
+}
+async function scanLocal(manual=false){
+  if(!owner||localBusy||quitting)return 0
+  localBusy=true
+  const start=library.list(),last=sources.local+sources.git
+  try{
+    try{await owner.refs();sources.git=''}catch{sources.git='Local Git unavailable'}
+    try{await owner.files();sources.local='Local builds active'}catch{sources.local='Check local build files'}
+    const n=reconcile(start)
+    if(!n&&(manual||last!==sources.local+sources.git))notify('')
+    return n
+  }finally{localBusy=false}
+}
 async function check(manual:boolean){
-  if(checking||!prefs.folder)return
+  if(checking){if(manual)notify('Already checking for new builds…');return}
   checking=true
   try{
-    const added=await library.update(prefs.folder)
-    if(manual||added.length)notify(added.length?'Added '+added.join(', '):'All releases in this folder are installed or already known.')
-  }catch(err){notify('Update unavailable. Offline play still works. '+(err as Error).message)}
-  finally{checking=false}
+    if(manual)notify('Checking for new builds…')
+    const local=await scanLocal(manual)
+    const before=library.list()
+    let warning=''
+    if(prefs.folder){
+      try{await library.update(prefs.folder)}catch(e){warning='Update folder unavailable. '+(e as Error).message}
+    }
+    if(owner&&cloud){
+      try{
+        await owner.github()
+        sources.github='GitHub checked '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+      }catch{
+        sources.github='GitHub unavailable • retrying automatically'
+        if(manual)warning='GitHub unavailable. Check your connection and Git sign-in.'
+      }
+    }
+    const n=reconcile(before,warning||(manual&&!local?'No new builds found.':''))
+    if(!n&&owner)notify('')
+  }finally{checking=false}
 }
 async function command(action:string,arg:unknown){
   if(game&&action!=='state')throw Error('Close the game first.')
@@ -189,6 +247,7 @@ async function start(){
     }catch{ /* A broken settings file must not block offline play. */ }
   }
   library=new Library(join(app.isPackaged?process.resourcesPath:app.getAppPath(),'games'),profile)
+  openSources()
   const size=displaySize(prefs.homeW,prefs.homeH,true)
   home=new BrowserWindow({...size,show:false,icon,minWidth:816,minHeight:470,useContentSize:true,title:"Dooramp '95 Launcher",
     backgroundColor:'#020714',webPreferences:{preload:join(__dirname,'preload.js'),sandbox:true,contextIsolation:true,nodeIntegration:false,devTools:!app.isPackaged}})
@@ -204,7 +263,11 @@ async function start(){
   await home.loadURL(homeURL)
   home.show()
   void check(false)
-  setInterval(()=>{if(!game)void check(false)},15*60_000).unref()
+  if(owner){
+    home.on('focus',()=>{if(!game)void scanLocal()})
+    setInterval(()=>{if(!game)void scanLocal()},10_000).unref()
+  }
+  setInterval(()=>{if(!game)void check(false)},(owner?5:15)*60_000).unref()
 }
 app.on('before-quit',()=>quitting=true)
 app.on('window-all-closed',()=>app.quit())

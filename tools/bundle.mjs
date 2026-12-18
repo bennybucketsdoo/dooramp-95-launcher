@@ -68,6 +68,8 @@ if (!tags.length) throw Error('No local tags. Use a full clone of the game repos
 const sources = tags.map(id => [id, 'refs/tags/' + id])
 // This later Alpha 3 snapshot shipped as a play ZIP before Alpha 4.1.
 sources.push(['v1.6.0-alpha.3-summit', 'eb395acdfa44870a7be5c0e3d6dd57a48e1c631e'])
+// A later Alpha 2 shipped with revised jerseys under the same version number.
+sources.push(['v1.7.0-alpha.2-jerseys', 'c2899600db54e677338c8ad69de4a3171a0bef78'])
 const versions = []
 const ids = new Set()
 const staged = mkdtempSync(join(cache, 'pack-'))

@@ -12,7 +12,7 @@ const git = (...args) => execFileSync('git',['-c','credential.username=bennybuck
 const node = (...args) => execFileSync(process.execPath,args,{cwd:root,stdio:'inherit',windowsHide:true})
 mkdirSync(join(root,'.cache'),{recursive:true})
 if(!existsSync(join(repo,'HEAD'))) git('init','--bare',repo)
-git('-C',repo,'fetch','--no-tags','https://bennybucketsdoo@github.com/bennybucketsdoo/dooramp-95.git','refs/tags/*:refs/tags/*')
+git('-C',repo,'fetch','--no-tags','https://bennybucketsdoo@github.com/bennybucketsdoo/dooramp-95.git','refs/tags/*:refs/tags/*','+refs/heads/*:refs/remotes/dooramp/*')
 node('tools/bundle.mjs', repo)
 node('tools/publish.mjs',dest)
 console.log('The signed folder is ready. Existing installers did not change.')

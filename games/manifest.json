@@ -111,6 +111,16 @@
       "commit": "b390da10d5e446923c52fdbd87a865cce3c614c3"
     },
     {
+      "id": "v1.7.0-beta.1",
+      "channel": "beta",
+      "date": "2026-12-18",
+      "size": 3562056,
+      "sha256": "fe6afa2c9a29941229883e6c61150e697c4eaa68f317452f907b75051829f167",
+      "file": "v1.7.0-beta.1.html",
+      "changelog": "DOORAMP ’95 v1.7 BETA 1\n\n• Touch controls are here. Turn your phone sideways to move with your left thumb and play the ball with your right. In portrait, the controls sit below the court. Desktop controls stay the same.\n• The League clock starts when the ball first touches the trampoline each play. Ground contact outside pauses it. Airborne saves and wall rebounds keep time running.\n• CPU teams go for fewer three-point headers. Easy opponents react later, challenge fewer shots and miss more often.\n• What’s New opens on Beta 1 and covers only changes since v1.6. Tap Team Photos to see all 15 rosters, turn the lineup or zoom in.\n\nAlso in v1.7\n\n• All 58 players have individual looks, higher jersey collars, moving hair and new expressions. Watch the crowd react to lead changes and close saves.\n• Eli Huntsman plants both hands for a last-second save at the edge of the mat. Find The Huntsman, Los Vatos and Frank’s FNPHTW in Replay Booth.\n• All 15 domes have a full lower row of triangles. The goal opening and shot physics stay the same. Look below the tractor on The Berry Farm for Money Down the Drain.\n• David Anderegg takes the cover in his No. 9 BDT’s jersey.",
+      "commit": "8c873e962b52975687f1c04994220ea0846766c4"
+    },
+    {
       "id": "v1.6.0-beta.2",
       "channel": "beta",
       "date": "2026-12-17",
@@ -129,6 +139,66 @@
       "file": "v1.6.0-beta.1.html",
       "changelog": "Clear all 15 dome footprints and polish play and presentation for Beta 1",
       "commit": "b624e435a975d9925af659db6e52f6872d641785"
+    },
+    {
+      "id": "v1.7.0-alpha.5",
+      "channel": "alpha",
+      "date": "2026-12-18",
+      "size": 3552073,
+      "sha256": "e3d59d4dbe2f6488d2132bd6de601eb432e1215b41c8699c630ccd8a9d202749",
+      "file": "v1.7.0-alpha.5.html",
+      "changelog": "DOORAMP ’95 v1.7 ALPHA 5\nDavid Anderegg takes the cover\n\n• David wears No. 9 for the BDT’s and hits a scissor kick above the trampoline in new cover art.\n• All 15 courts have a rebuilt dome with ten feet, a full row of lower triangles, a five-sided crown and two hanging towel corners. We moved nearby spectators back to make room. The scoring opening, shot arcs, release timing and ball collisions stay the same.\n• Find the Midwood Berry Pickers’ nod to Money Down the Drain. Watch the bills flutter past the tractor and slip through the grate with a splash.\n\nTry it from the title screen. Press R, Up and Enter for Dome Cam. From The Mouse House, press Right once to see the BDT’s dome or Left three times to visit The Berry Farm.",
+      "commit": "c426fc84122ba33a509dba707195c635d1c71912"
+    },
+    {
+      "id": "v1.7.0-alpha.4",
+      "channel": "alpha",
+      "date": "2026-12-18",
+      "size": 3465110,
+      "sha256": "ce6ed2f079d77bf2d3a6531088507461d884558c4efab49b4d7381fc068aec4b",
+      "file": "v1.7.0-alpha.4.html",
+      "changelog": "DOORAMP ’95 v1.7 ALPHA 4\nThe Huntsman, two celebrations and a livelier crowd\n\n• All 58 players blink and react to the action. Watch them focus on a shot, grimace after a miss or smile after a score. Hair and durag tails follow turns, jumps and landings.\n• Fans on all 15 courts follow the ball. Look for a lean before a close save, reactions to rebounds and a second wave of cheering when the score ties or the lead changes.\n• The Huntsman is Eli Huntsman’s new edge save. Get him near the rim on the River Kings or Reno Reapers. When a live loose ball drops just outside, Eli plants both hands on the mat and spreads his legs sideways. His shoe has to touch the ball to keep it in play.\n• Los Vatos brings both teammates together after a score. They pull pixel knives from their pockets, wave them outward and put them away.\n• FNPHTW is Frank Patrone’s signature celebration on both Murray Mice teams. He raises a pixel pistol and fires three bursts into the air. The props have no effect on play.\n\nTry them in Replay Booth. In Defense & Hustle, press Left once for The Huntsman. In Celebrations, press Left once for FNPHTW or twice for Los Vatos. Enter pauses either preview. Open Crowd Cam to see fans react on each court.",
+      "commit": "c53f24965316e8298352de2b7f72f8bc6384210f"
+    },
+    {
+      "id": "v1.7.0-alpha.3",
+      "channel": "alpha",
+      "date": "2026-12-18",
+      "size": 3450930,
+      "sha256": "1619f7b1abf179d778fefae2be8ca95de622dd2d8b9797e073e9149b3f4b25be",
+      "file": "v1.7.0-alpha.3.html",
+      "changelog": "DOORAMP ’95 v1.7 ALPHA 3\nAll 15 lineups\n\n• The last six teams get 31 new player looks. All 58 players now have individual pixel art, including the reserves. Returning players keep their look across teams.\n• Start with all eight Scooter Cutters. Look for Creighton Strong’s black durag, Tim Daley’s glasses and red beard, Brett Gold’s cap and Jordan Nelson’s short blond hair.\n• On the Kruckbuckles, Casey Watson wears his long blond hair swept back. Doofus Kruckbuckle has a copper cowlick and round glasses.\n• Spot the Lopez highlights, the Clover wristbands, Finn Patch’s blond patch and Tony Johnston’s fin.\n• The gallery now fits teams of four through eight. The new artwork also appears in introductions, on the court, on the bench and in replays. Builds, ratings and gameplay are unchanged.\n\nFrom the title screen, press R or gamepad Y for What’s New. Up and Down change teams. Left and Right rotate the lineup. Press Enter or A to zoom. The 15 earlier update pages and Dome Cam follow the team photos.",
+      "commit": "db0697c5e66c8364ccfce9c34bcdf912c096ef7e"
+    },
+    {
+      "id": "v1.7.0-alpha.2-jerseys",
+      "channel": "alpha",
+      "date": "2026-12-18",
+      "size": 3440633,
+      "sha256": "062d2f8298f138d70d5b068e2463682b2c03afa7600e19228d5bf2e468f74352",
+      "file": "v1.7.0-alpha.2-jerseys.html",
+      "changelog": "DOORAMP ’95 v1.7 ALPHA 2\nTeam photos\n\n• Meet all 27 players on the nine 2025 and 2026 rosters. The 22 new looks join the five Murray Mice from Alpha 1. Returning players keep their hair and accessories when they switch teams.\n• Owen Simmons (#11) and Orion Anderegg (#22) are smaller and shorter. Owen Buckwalter (#10) stays at his original size. Zachary and Copper Armijo have two different wider builds.\n• Jerseys now sit higher on both shoulders and wrap around the base of the neck for every player.\n• Look for the new artwork during introductions, on the court, on the bench and in replays. The changes are cosmetic. Ratings, reach, ball contact and rules stay the same.\n\nFrom the title screen press R or gamepad Y for What’s New. Press Down twice to see the Bowling Bobblers. Use Left and Right to rotate and Enter or A to zoom. Keep scrolling for the 15 earlier update pages and Dome Cam.",
+      "commit": "c2899600db54e677338c8ad69de4a3171a0bef78"
+    },
+    {
+      "id": "v1.7.0-alpha.2",
+      "channel": "alpha",
+      "date": "2026-12-18",
+      "size": 3440404,
+      "sha256": "d776c2c429506474e2056baca7b4cc467614a092b0cef716456bd1b7a7ed3b76",
+      "file": "v1.7.0-alpha.2.html",
+      "changelog": "DOORAMP ’95 v1.7 ALPHA 2\nTeam photos\n\n• Meet all 27 players on the nine 2025 and 2026 rosters. The 22 new looks join the five Murray Mice from Alpha 1. Returning players keep their hair and accessories when they switch teams.\n• Owen Simmons (#11) and Orion Anderegg (#22) are smaller and shorter. Owen Buckwalter (#10) stays at his original size. Zachary and Copper Armijo have two different wider builds.\n• Look for the new artwork during introductions, on the court, on the bench and in replays. The changes are cosmetic. Ratings, reach, ball contact and rules stay the same.\n\nFrom the title screen press R or gamepad Y for What’s New. Press Down twice to see the Bowling Bobblers. Use Left and Right to rotate and Enter or A to zoom. Keep scrolling for the 15 earlier update pages and Dome Cam.",
+      "commit": "6b528074808d51e89dbdef3bc213bf25913dd400"
+    },
+    {
+      "id": "v1.7.0-alpha.1",
+      "channel": "alpha",
+      "date": "2026-12-18",
+      "size": 3431012,
+      "sha256": "ffd69eefe4a0ded3a16a9934a80d3a11dea204ec1cc88b5800e612feba2742c0",
+      "file": "v1.7.0-alpha.1.html",
+      "changelog": "DOORAMP ’95 v1.7 ALPHA 1\n2026 Murray Mice\n\n• Ben Martinsen wears wire-frame glasses and a spinning propeller cap.\n• Adam Swartzfager has tousled brown hair. Clark Sheffield has a shorter, lighter cut.\n• Jaxon Gladhart has a dark fringe and dark glasses. Frank Patrone has swept-back blond hair.\n• See all five on the court, on the bench and in replays. Heights, builds, ratings and gameplay are unchanged.\n\nPress R on the title screen or Y on a controller. Use Left and Right to turn the team. Enter opens Dome Cam. Down takes you to the earlier updates.",
+      "commit": "d706c1c36981abaa255435d4c4ae750ce9c5dd76"
     },
     {
       "id": "v1.6.0-alpha.6",

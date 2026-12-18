@@ -1,6 +1,6 @@
 type GameInfo = import('./library').Release
 type Settings = {selected:string,dev:boolean,width:number,height:number,fullscreen:boolean,sounds:boolean,folder:string}
-type Snapshot = {versions:GameInfo[],prefs:Settings,version:string}
+type Snapshot = {versions:GameInfo[],prefs:Settings,version:string,sources:Record<string,string>}
 interface Window{
   launcher:{command:(action:string,arg?:unknown)=>Promise<{error?:string,data:Snapshot}>,onStatus:(fn:(message:string)=>void)=>void}
   courts:Record<string,{name:string,club:string|null}>
@@ -32,9 +32,14 @@ function beep(){
   oscillator.connect(gain).connect(audio.destination);oscillator.start();oscillator.stop(t+.13)
 }
 document.addEventListener('click',e=>{if((e.target as HTMLElement).closest('button'))beep()},true)
-const label=(id:string)=>id.replace('v1.6.0-alpha.3-summit','α3 • Summit').replace('-alpha.',' α').replace('-beta.',' β').replace(/^local-(.{7}).*/,'Local $1')
+
 const date=(s:string)=>new Date(s+'T00:00:00').toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})
-function latest(){return state.versions.find(g=>g.channel==='stable')||state.versions[0]}
+function latest(){
+  const options=visible().filter(g=>g.installed&&g.channel!=='experimental')
+  const rank=['stable','beta','alpha']
+  return options.sort((a,b)=>b.id.split('-')[0].localeCompare(a.id.split('-')[0],'en',{numeric:true})||
+    rank.indexOf(a.channel)-rank.indexOf(b.channel)||b.id.localeCompare(a.id,'en',{numeric:true}))[0]||state.versions[0]
+}
 function visible(){return state.versions.filter(g=>state.prefs.dev||g.channel==='stable')}
 function showCourt(){
   const ids=Object.keys(window.courts),id=ids[courtIndex%ids.length],court=window.courts[id]
@@ -49,14 +54,19 @@ function render(){
   const {versions,prefs}=state
   const current=versions.find(v=>v.id===prefs.selected)
   const installed=visible().filter(v=>v.installed)
+  const groupOf=(g:GameInfo)=>g.preview?'untagged builds':g.channel
+  installed.sort((a,b)=>Number(!!b.preview)-Number(!!a.preview))
   picker.replaceChildren()
-  for(const channel of new Set(installed.map(g=>g.channel))){
+  for(const channel of new Set(installed.map(groupOf))){
     const group=document.createElement('optgroup')
     group.label=channel.toUpperCase()
-    for(const g of installed.filter(g=>g.channel===channel))group.append(new Option(g.id,g.id))
+    for(const g of installed.filter(g=>groupOf(g)===channel)){
+      const short=g.preview?g.id.replace('-build.', ' • ').slice(0,-4):g.id
+      group.append(new Option(short,g.id))
+    }
     picker.append(group)
   }
-  picker.value=prefs.selected
+  picker.value=prefs.selected;picker.title=prefs.selected
   picker.classList.toggle('long',prefs.selected.length>9)
   if(!current)picker.add(new Option('No games',''))
   el('channel').textContent=current&&current.id.length<=9?current.channel:''
@@ -65,9 +75,11 @@ function render(){
   el('count').textContent=versions.filter(g=>g.installed).length+' INSTALLED'
   const top=latest()
   el('latest').textContent=top.id
+  el<HTMLButtonElement>('latest').disabled=!top.installed
+  el('latest').onclick=()=>void send('select',top.id)
   document.querySelector('time')!.textContent=date(top.date).toUpperCase()
-  el('headline').textContent=top.id==='v1.6.0'?'15 courts. Six new teams.':top.id+' is here'
-  el('story').textContent=top.id==='v1.6.0'?'Pick your home court and hear the crowd react to every big play.':top.changelog
+  el('headline').textContent=top.id==='v1.7.0-beta.1'?'Game day goes mobile':top.id==='v1.6.0'?'15 courts. Six new teams.':top.id+' is here'
+  el('story').textContent=top.id==='v1.7.0-beta.1'?'New touch controls, a timed trampoline clock and rebalanced CPU opponents.':top.id==='v1.6.0'?'Pick your home court and hear the crowd react to every big play.':top.changelog
   el('fullnotes').textContent=top.changelog
   for(const key of ['dev','sounds','fullscreen'] as const)toggle(key).checked=prefs[key]
   widthPicker.replaceChildren()
@@ -78,8 +90,12 @@ function render(){
     widthPicker.value='custom'
   }
   el('appVersion').textContent='Dooramp ’95 Launcher  '+state.version
-  el('source').textContent=prefs.folder||'Choose a private shared folder containing signed Dooramp releases.'
-  for(const action of ['check','disconnect'])document.querySelector<HTMLButtonElement>('[data-action="'+action+'"]')!.disabled=!prefs.folder
+  const status=Object.values(state.sources).filter(Boolean).join('  •  ')
+  el('source').textContent=[status,prefs.folder].filter(Boolean).join('  /  ')||'Choose a private shared folder containing signed Dooramp releases.'
+  if(status)el('schedule').textContent='Local files and Git tags refresh every 10 seconds. GitHub checks at launch and every 5 minutes. Untagged builds appear under Experimental.'
+  document.querySelector<HTMLButtonElement>('[data-action="check"]')!.disabled=!status&&!prefs.folder
+  document.querySelector<HTMLButtonElement>('[data-action="disconnect"]')!.disabled=!prefs.folder
+
   if(modal.open&&!el('library').hidden)renderVersions()
 }
 function renderVersions(){
