@@ -1,6 +1,6 @@
 type GameInfo = import('./library').Release
 type Settings = {selected:string,dev:boolean,width:number,height:number,fullscreen:boolean,sounds:boolean,folder:string}
-type Snapshot = {versions:GameInfo[],prefs:Settings,version:string,sources:Record<string,string>}
+type Snapshot = {cover:import('./covers').Cover,versions:GameInfo[],prefs:Settings,version:string,sources:Record<string,string>}
 interface Window{
   launcher:{command:(action:string,arg?:unknown)=>Promise<{error?:string,data:Snapshot}>,onStatus:(fn:(message:string)=>void)=>void}
   courts:Record<string,{name:string,club:string|null}>
@@ -52,6 +52,7 @@ function showCourt(){
 el('court').onclick=()=>{courtIndex++;showCourt()}
 function render(){
   const {versions,prefs}=state
+  document.querySelector<HTMLElement>('.poster')!.dataset.cover=state.cover
   const current=versions.find(v=>v.id===prefs.selected)
   const installed=visible().filter(v=>v.installed)
   const groupOf=(g:GameInfo)=>g.preview?'untagged builds':g.channel

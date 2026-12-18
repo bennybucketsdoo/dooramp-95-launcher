@@ -1,3 +1,4 @@
+import { coverFor } from './covers'
 import { Discovery } from './discovery'
 import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, screen, session, shell } from 'electron'
 import { join, resolve } from 'node:path'
@@ -35,7 +36,8 @@ function snapshot(){
   const versions=library.list()
   const visible=versions.filter(v=>v.installed&&(prefs.dev||v.channel==='stable'))
   if(!visible.some(v=>v.id===prefs.selected)) prefs.selected=visible[0]?.id||''
-  return {versions,prefs,version:app.getVersion(),sources}
+  const cover=prefs.selected?coverFor(prefs.selected,()=>library.read(prefs.selected)):'classic'
+  return {versions,prefs,version:app.getVersion(),sources,cover}
 }
 function restrict(w:BrowserWindow){
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}))

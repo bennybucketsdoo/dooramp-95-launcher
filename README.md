@@ -1,15 +1,21 @@
-# Dooramp ’95 Launcher • Alpha 2
+# Dooramp ’95 Launcher • Alpha 3
 
 ## Send a copy to a friend
 
 Send **one file** from `dist`. The portable edition is the simplest choice.
 
-- **Dooramp95-Portable-1.0.0-alpha.2.exe** runs without installation. Allow time for extraction, particularly on the first run.
-- **Dooramp95-Setup-1.0.0-alpha.2.exe** installs into the current Windows account and creates an app shortcut.
+- **Dooramp95-Portable-1.0.0-alpha.3.exe** runs without installation. Allow time for extraction, particularly on the first run.
+- **Dooramp95-Setup-1.0.0-alpha.3.exe** installs into the current Windows account and creates an app shortcut.
 
 Both are Windows x64 builds. Both include every game in this release. The game runs locally in embedded Chromium. Testers need no GitHub login, browser, server, Node installation or DOS files. The executable files are unsigned. Windows may display a publisher warning. Share through a trusted private channel. Recipients can copy the playable files, so share only with intended testers.
 
 Keep the project folder private. It contains publisher tools and a local signing key. The binaries contain the public verification key and no GitHub credentials.
+
+## Cover art and icon
+
+Selecting v1.7.0-alpha.5 or a later game switches the home screen to the David Anderegg cover. Older games use the classic artwork. The selection is independent of What's New. For imports without a version in the file ID, the launcher checks the embedded game version. Unidentified files fall back to the classic cover.
+
+The Brand folder contains the transparent game wordmark at 276 × 130 and 2208 × 1040, the 256 px PNG icon and a multi-size Windows ICO. To regenerate these exports, use `node tools/art.mjs "../Dooramp live 95" --brand-only`. This reads both covers from the Alpha 4 and Alpha 5 Git tags, so rebuilding the artwork preserves the original. Run `node --test tools/covers.test.mjs` after compiling to check the version cutoff, menu selections, restart behavior and icon sizes.
 
 ## Play
 
@@ -64,7 +70,7 @@ node tools/test.mjs --packaged --all
 Get-FileHash -Algorithm SHA256 -Path dist/*.exe
 ```
 
-For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.3` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
+For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.4` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
 
 For local game integration without GitHub, use `node tools/bundle.mjs "../Dooramp live 95"`, then `node tools/publish.mjs "Private Updates"` on the owner PC. A release catalog records version ID, channel, date, changelog, filename, byte length, SHA-256 and commit. A detached Ed25519 signature covers the exact catalog bytes. The publisher refuses missing historical entries and changed files. Each new standalone release needs its own ID. Bundling refreshes the next installer; rebuilding is optional for existing testers connected to the feed.
 

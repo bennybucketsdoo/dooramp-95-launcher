@@ -11,7 +11,9 @@ img{display:block;image-rendering:pixelated;pointer-events:none;-webkit-user-dra
 [hidden]{display:none!important}
 main{container-type:inline-size;width:min(100vw,191.38vh);background:var(--deep);box-shadow:0 0 50px #010619}
 .splash{display:grid;grid-template-columns:68% 32%}
-.poster{position:relative;aspect-ratio:640/448;background:#020820 url(art/cover.png) top center/100% auto no-repeat;container-type:inline-size}
+.poster{position:relative;aspect-ratio:640/448;background:#020820 top center/100% auto no-repeat;container-type:inline-size}
+.poster[data-cover=classic]{background-image:url(art/cover.png)}
+.poster[data-cover=david]{background-image:url(art/cover-1.7.png)}
 .mast{position:absolute;inset:0;width:100%;animation:slide .32s ease-out}
 .actions{position:absolute;inset:45.5% auto 5% 4.7%;width:35.4%;display:grid;grid-template-rows:18% 4% 29% 6% 19% 3% 19%;animation:slide .42s ease-out}
 @keyframes slide{from{opacity:0;transform:translateX(-18px)}}
