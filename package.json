@@ -41,7 +41,7 @@
     },
     "nsis": {
       "artifactName": "Dooramp95-Setup-${version}.exe",
-      "oneClick": true,
+      "packElevateHelper": false, "oneClick": true,
       "perMachine": false,
       "deleteAppDataOnUninstall": false
     },
