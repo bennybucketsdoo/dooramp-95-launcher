@@ -1,0 +1,60 @@
+{
+  "name": "dooramp-95-launcher",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "description": "Offline version library for Dooramp '95",
+  "author": "bennybucketsdoo",
+  "main": "out/main.js",
+  "scripts": {
+    "bundle": "node tools/bundle.mjs",
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node tools/test.mjs",
+    "dist": "npm run build && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "build": {
+    "publish": null, "appId": "com.bennybucketsdoo.dooramp95.launcher",
+    "productName": "Dooramp '95 Launcher",
+    "files": [
+      "out/**/*",
+      "ui/**/*",
+      "package.json",
+      "!ui/**/*.ts",
+      "!out/**/*test*"
+    ],
+    "extraResources": [
+      {
+        "from": "games",
+        "to": "games",
+        "filter": [
+          "*.html",
+          "manifest.json"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "ui/icon.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "artifactName": "Dooramp95-Setup-${version}.exe",
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Dooramp95-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3",
+    "@types/node": "24",
+    "playwright-core": "1.58.2",
+    "fflate": "0.8.2"
+  }
+}

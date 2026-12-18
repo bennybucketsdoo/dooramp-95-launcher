@@ -1,0 +1,6 @@
+games/*.html binary
+*.png binary
+*.ico binary
+*.json text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf

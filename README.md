@@ -1,0 +1,65 @@
+# Dooramp ’95 Launcher • Alpha 1
+
+## Send a copy to a friend
+
+Send **one file** from `dist`. The portable edition is the simplest choice.
+
+- **Dooramp95-Portable-1.0.0-alpha.1.exe** runs without installation. Allow time for extraction, particularly on the first run.
+- **Dooramp95-Setup-1.0.0-alpha.1.exe** installs into the current Windows account and creates an app shortcut.
+
+Both are Windows x64 builds. Both include every game in this release. The game runs locally in embedded Chromium. Testers need no GitHub login, browser, server, Node installation or DOS files. The executable files are unsigned. Windows may display a publisher warning. Share through a trusted private channel. Recipients can copy the playable files, so share only with intended testers.
+
+Keep the project folder private. It contains publisher tools and a local signing key. The binaries contain the public verification key and no GitHub credentials.
+
+## Play
+
+1. Start the launcher. The default is v1.6.0 at 960 × 720, scaled to fit smaller desktops.
+2. Choose a game in the dropdown or press **V** to browse Versions. Development builds are visible by default for playtesting. **S** opens Settings and **R** opens release notes.
+3. Choose **PLAY**. Use the in-game controls, including **F** to toggle fullscreen. **F11** and **Alt+Enter** are also available. **Alt+F4** or closing the game returns to the launcher.
+4. Click the court picture to see another court and team badge. The gallery does not change your game settings.
+
+The launcher remembers the selected game, display preferences and menu sound preference. It saves data in the current Windows user’s Electron profile, including for the portable build. Each distinct game file has its own Chromium storage partition, so a control change in one release leaves other releases alone. Browser settings are separate.
+
+**Remove** takes a version out of the playable list and retains the offline payload and profile. **Install** restores access. **Reset settings** clears only the chosen game's local storage after confirmation. **Show file** locates the selected file. A portable build extracts bundled files into a temporary folder while running.
+
+**Import HTML or ZIP** accepts a trusted standalone HTML file or the official play and website ZIP packages. Use the playable package when sharing. A recognized game selects its existing entry. Other imports appear in Experimental with a short hash ID. Never run unknown HTML. Imported builds are sandboxed and blocked from ordinary network and file access.
+
+## Send new games privately
+
+The game repository and launcher repository remain private. A tester can continue playing indefinitely without configuring updates.
+
+1. On the owner PC, publish a new game tag in `bennybucketsdoo/dooramp-95` containing `Play/Dooramp 95.html`. Use a new version ID like `v1.6.1` or `v2.0.0-beta.1`. Include the short release notes in `docs/Update log.txt` when available.
+2. Double-click **Refresh Games.cmd** here. It fetches game tags with the bennybucketsdoo account in a separate bare Git cache, checks the game files and writes the signed **Private Updates** folder. It leaves your game branch and published executables untouched.
+3. Privately share just the contents of **Private Updates** through a read-only synced folder, or send a copy privately for manual extraction. Keep the HTML files, `manifest.json` and `manifest.sig` together. The signing tool can also target an existing synced folder directly with `node tools/refresh.mjs "D:\\Dooramp Updates"`. Use a dedicated empty folder on first publication.
+4. On each tester PC choose **Settings → Choose folder** and select that local folder. The launcher checks immediately, on startup and every 15 minutes while idle. **Check now** forces a check. A manually delivered folder must be refreshed manually for later releases. A synced folder updates as the sync client delivers files. Keep the folder available offline. **Disconnect** stops checks and retains installed games.
+
+The launcher never contacts GitHub. New releases are copied into the local library after verification. It does not automatically launch new games, replace IDs, remove older games or restore games a tester deliberately removed. Retry a rejected update after the folder has finished syncing. Game updates never install executable launcher updates.
+
+**Owner key backup** — Preserve `.cache/publisher.pem` in a separate encrypted backup. It is intentionally excluded from Git and all distributions. Existing launchers trust that key's public counterpart. Losing the private key would require a new launcher release to change trust. Avoid clearing the entire .cache folder. A clean checkout can build the launcher without the key.
+
+## Build and distribute a launcher update
+
+Use Windows x64, Git, Node.js 24 with npm and a private checkout. The bundled releases and artwork are already in Git.
+
+```powershell
+npm ci
+npm run build
+node --test tools/library.test.mjs
+node tools/preferences.test.mjs
+node tools/test.mjs --all
+npm run dist
+node tools/test.mjs --packaged --all
+Get-FileHash -Algorithm SHA256 -Path dist/*.exe
+```
+
+For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.2` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
+
+For local game integration without GitHub, use `node tools/bundle.mjs "../Dooramp live 95"`, then `node tools/publish.mjs "Private Updates"` on the owner PC. A release catalog records version ID, channel, date, changelog, filename, byte length, SHA-256 and commit. A detached Ed25519 signature covers the exact catalog bytes. The publisher refuses missing historical entries and changed files. Each new standalone release needs its own ID. Bundling refreshes the next installer; rebuilding is optional for existing testers connected to the feed.
+
+The historical tool reads tagged blobs and uses isolated git archives and original build scripts for playtest-1, v1.0.0 and v1.1.0. Run `npm run bundle -- "../Dooramp live 95" --rebuild` to verify those rebuilds with the original lockfiles. The first archive has 24 tagged games and an additional Alpha 3 Summit build from eb395ac. The untagged 7186311 HTML matches the rebuilt v1.1.0. Release dates use commit dates. The original playtest starts directly in a match.
+
+If artwork changes, `node tools/art.mjs "../Dooramp live 95"` exports original branding, badges and court previews using the game's installed development dependencies and a local Chrome installation. This is an optional development step. Launching games never requires an external browser.
+
+## Owner test checklist
+
+Check the physical controller layout, two-player local mode, sound, a multi-monitor setup, Windows scaling, and an install on a second PC before wider distribution. Current builds are designed for offline games. A future networked version needs a reviewed connection policy.

@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+.cache/
+*.log
+*.pem
+*.key
+.env*
+*.pfx
+Private Updates/

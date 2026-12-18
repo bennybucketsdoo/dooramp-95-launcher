@@ -1,0 +1,254 @@
+{
+  "versions": [
+    {
+      "id": "v1.6.0",
+      "channel": "stable",
+      "date": "2026-12-17",
+      "size": 3425251,
+      "sha256": "34f671f01f7853d36ffce12d5378ab07bb6692d82ec94ec236d9a610ef9ad6c1",
+      "file": "v1.6.0.html",
+      "changelog": "DOORAMP ’95 v1.6 IS LIVE!\n\nWhat’s changed since v1.5\n\nCOURTS & TEAMS\n• Play on 14 home courts plus The Original. Pick Home, Away, Random or a favorite. Rematches keep the same court.\n• Spot the gators in The Sewer, the fans on inner tubes at King’s Landing and the eagle above Freddie J’s.\n• Six new teams bring the league to 15 rosters and 71 spots. Welcome the Vatos, Centerville Sharks, Midwood Berry Pickers, Green Hollow Grasshoppers, Kruckbuckles and Scooter Cutters!\n\nGAMEPLAY\n• Control the arc of a one-pointer with the shot meter. Green goes highest. Early or late sends it flatter.\n• Direct kicks score 3. Drop kicks and ground Spens score 2. Practice the low pass and kick in The Full Rally.\n• Low balls rebound off walls and fences. High balls can clear them.\n• Goaltending checks both feet at takeoff and landing. You can follow a shooter off the mat. The forwarding line stays visible through passes, switches and bobbles.\n• The CPU respects forwarding, tries fewer risky headers and chases loose balls sooner.\n• Substitute between League quarters and before OT without using a timeout. Ben Rule replaces Benny Buckets and gives Ben Martinsen the inbound every regulation quarter for either Mice team.\n\nGAME DAY\n• NDL ’95 Broadcast adds intros, lineups, big-play captions, quarter reports and Player of the Game.\n• Look for new movement, blocks and saves, six personality styles and eight celebrations including Mouse Ears, Boulder Roll and the Double Pump.\n• Fans and benches react to the action. Hear home chants and scoring tunes. Visit Replay Booth for Crowd Cam, Defense & Hustle and Celebrations.\n\nCONTROLS & MORE\n• Bind mouse buttons for either player. Training cues stay saved and H is free to bind.\n• Play offline or use the website ZIP to embed the game.\n\nPress R on the title screen for the full notes and Dome Cam.",
+      "commit": "8d22ee121ee29100c87fa2603c2c134b179a3c8c"
+    },
+    {
+      "id": "v1.5.6",
+      "channel": "stable",
+      "date": "2026-12-16",
+      "size": 3195297,
+      "sha256": "d7ed3367cb00515a5f5ca1093d1eb1ef60e18dd553f675465953d27a7adc01f7",
+      "file": "v1.5.6.html",
+      "changelog": "Tie one-point arcs to the meter, tune CPU headers and fix goaltending evidence",
+      "commit": "cabd32d2fbdca28ac7eb2a1f40ef5c358429435e"
+    },
+    {
+      "id": "v1.5.5",
+      "channel": "stable",
+      "date": "2026-12-16",
+      "size": 3192913,
+      "sha256": "2832064d3ecdcf2e2af270703dc4823d64a820cba3a2bd819597edace167e25b",
+      "file": "v1.5.5.html",
+      "changelog": "Add high one-point arcs, mouse bindings, CPU forwarding checks and six new clubs",
+      "commit": "ff4d5b82beee0ca3e7ff07b7a4afcee8fbc570cf"
+    },
+    {
+      "id": "v1.5.1",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3185169,
+      "sha256": "5e3b688d78e88611c8112cc0eca12cebb7df0c883f5047bf35dd7ef7a3f87c13",
+      "file": "v1.5.1.html",
+      "changelog": "Include a standalone website ZIP, responsive embed and Claude handoff for Dooramp 95",
+      "commit": "296ed31bb703c50ace4ae2802fc946f8a1314c88"
+    },
+    {
+      "id": "v1.5.0",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3184733,
+      "sha256": "cd6a087728d871c0fdd2e016af68a6c330ce9e46421d6561a727f84e96c0ef60",
+      "file": "v1.5.0.html",
+      "changelog": "Add four 2025 teams and season-specific player OVR across all nine rosters",
+      "commit": "8a48f0f7e7dc911b76633a50e05a3c2034d0c3a8"
+    },
+    {
+      "id": "v1.4.1",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3180440,
+      "sha256": "63aa6a1f3175fb310bad098ec41d9b04f657d33673adc502828c930e368cf5ee",
+      "file": "v1.4.1.html",
+      "changelog": "Raise the dome on screen and keep the scoreboard and opening prompts clear of the goal",
+      "commit": "519e5f3bfb17d4b85b9940fe626f4bdff476144a"
+    },
+    {
+      "id": "v1.4.0",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3180249,
+      "sha256": "be07496bb86fa7a6c38b5d5ae5d55a61ef281b6f6ac2b3f4d3aba8a4b28a1a87",
+      "file": "v1.4.0.html",
+      "changelog": "Improve competition, player specialties, ball tracking and instant highlights",
+      "commit": "1e1eec46b82398e1d324985864e6c0bb6a1d86fd"
+    },
+    {
+      "id": "v1.3.0",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3171800,
+      "sha256": "1a653504b3c0a0e586363bca041fbbd2319a4ae0a7189e183d7c144edc1cb752",
+      "file": "v1.3.0.html",
+      "changelog": "Add individual assists, ground Spens shots, timed three-point kicks and two-tap drop-kicks",
+      "commit": "9081bb19ae036e0a8c89e0cc6855d99a21a59b7f"
+    },
+    {
+      "id": "v1.2.0",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3161509,
+      "sha256": "ec0954db333d2a8c0283f62deb1e3d88b55b38959abc9955b41f22812aec0af5",
+      "file": "v1.2.0.html",
+      "changelog": "Ship Dooramp 95 gameplay, tactics, player styles and offline GitHub launcher",
+      "commit": "5a635649b859a8d8196ee0cef4ddeabbc90db4a8"
+    },
+    {
+      "id": "v1.1.0",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3143875,
+      "sha256": "e4ef6ee80e390ce99dfa19fe7c93b7e1a73444323b8e3be274e0ff784b904040",
+      "file": "v1.1.0.html",
+      "changelog": "Add all five Dooramp rosters, saved starting pairs, full benches and the Ben Martinsen rule",
+      "commit": "9a41ec027588f66bbec598168c5e669a5f7144ff"
+    },
+    {
+      "id": "v1.0.0",
+      "channel": "stable",
+      "date": "2026-12-15",
+      "size": 3137188,
+      "sha256": "800b2613d7bb37058644b98e426f0f2391f3df6bc817d7c6556f14e41f218f0c",
+      "file": "v1.0.0.html",
+      "changelog": "Ship the guided full rally, real hand tips, Pro match proof and offline play guide",
+      "commit": "b390da10d5e446923c52fdbd87a865cce3c614c3"
+    },
+    {
+      "id": "v1.6.0-beta.2",
+      "channel": "beta",
+      "date": "2026-12-17",
+      "size": 3419375,
+      "sha256": "c94d18ca236ef181106c1fb30b98512d6af2de3417ab939dc2f8b6a477479ef3",
+      "file": "v1.6.0-beta.2.html",
+      "changelog": "Fix forwarding guides and yards, add quarter subs and direct Ben Rule inbounds in Beta 2",
+      "commit": "dd7b5d5dea4b83dce38a362f36d51316b2e8cfa3"
+    },
+    {
+      "id": "v1.6.0-beta.1",
+      "channel": "beta",
+      "date": "2026-12-17",
+      "size": 3414699,
+      "sha256": "2a433a898a3ad019a2a2c1d5005cf482d26b2920f1b0a39d517a9f850b0dc307",
+      "file": "v1.6.0-beta.1.html",
+      "changelog": "Clear all 15 dome footprints and polish play and presentation for Beta 1",
+      "commit": "b624e435a975d9925af659db6e52f6872d641785"
+    },
+    {
+      "id": "v1.6.0-alpha.6",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3410946,
+      "sha256": "a143c9e5cda740415b26634291143d6008e9c1a27425d560925ce3f24a82ccca",
+      "file": "v1.6.0-alpha.6.html",
+      "changelog": "Bring every court to life with responsive crowds and sound in Alpha 6",
+      "commit": "adb47726d3a6cf1be3c842e5824ec91626daf768"
+    },
+    {
+      "id": "v1.6.0-alpha.5",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3393622,
+      "sha256": "7a7d37d5c6de31de20b96cbed1865b260a060e6faef4ba655a41742d1ecc814e",
+      "file": "v1.6.0-alpha.5.html",
+      "changelog": "Present the NDL broadcast from court intros through Player of the Game in Alpha 5",
+      "commit": "d103469a7db7f40d033ad9f44fe5ce8588a09cc4"
+    },
+    {
+      "id": "v1.6.0-alpha.4.4",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3374055,
+      "sha256": "c56189241c22ffdaaa2919084fb08ab0b7ab8b137bebccdf9ec7c4af608145db",
+      "file": "v1.6.0-alpha.4.4.html",
+      "changelog": "Animate defense, recovery and difficult catches in Alpha 4.4",
+      "commit": "1be185442158ab050291ea81261d66595e3f9841"
+    },
+    {
+      "id": "v1.6.0-alpha.4.3",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3356307,
+      "sha256": "1bed8e0c39478f6162e6916bb5af86e5a9ad513ae49413b665037b19d2267350",
+      "file": "v1.6.0-alpha.4.3.html",
+      "changelog": "Bring player personalities, signature celebrations and reserves to Alpha 4.3",
+      "commit": "153b870528b732f030771ea3c3e1354d7e0e61c6"
+    },
+    {
+      "id": "v1.6.0-alpha.4.2",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3337881,
+      "sha256": "db146b3b6c3fe299c95a9200c69c044d2b597855d9bc87758610ef97d502043c",
+      "file": "v1.6.0-alpha.4.2.html",
+      "changelog": "Animate hand shots, kicks and aerial redirects in Alpha 4.2",
+      "commit": "d1824a63ff7a6e27a45701e6959db0c316c0be07"
+    },
+    {
+      "id": "v1.6.0-alpha.4.1.1",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3330475,
+      "sha256": "0fbe3e6790dc72ada6743fb8b141c62c4587c0b066f1f511775ef75651053711",
+      "file": "v1.6.0-alpha.4.1.1.html",
+      "changelog": "Fix clean kick scoring, court rebounds and training cues in Alpha 4.1.1",
+      "commit": "f20ab4d6e7cf0d20b0815ccfab6cca3e14338c6e"
+    },
+    {
+      "id": "v1.6.0-alpha.4.1",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3327007,
+      "sha256": "762dcde982d58fd835817b75b3e72cce873be5e68ceb200dc00e62c22de0bb2c",
+      "file": "v1.6.0-alpha.4.1.html",
+      "changelog": "Animate directional footwork, takeoff and landing in v1.6 Alpha 4.1",
+      "commit": "8f7db243594ff51d546381c8ef1da070f64b27b1"
+    },
+    {
+      "id": "v1.6.0-alpha.3-summit",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3322511,
+      "sha256": "490b055de264a648f447b2f72f8c64bec9dcb62e4db70a3dae72a7ea952c5ff8",
+      "file": "v1.6.0-alpha.3-summit.html",
+      "changelog": "Add Freddie J's, a sideline fan, a lost sneaker and two bird flights at The Summit",
+      "commit": "eb395acdfa44870a7be5c0e3d6dd57a48e1c631e"
+    },
+    {
+      "id": "v1.6.0-alpha.3",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3315931,
+      "sha256": "d6a1017dcbc65b39e0c94d914d0a6d9cf4b4398873fa391d074b70145fb201eb",
+      "file": "v1.6.0-alpha.3.html",
+      "changelog": "Add the last six home courts and clear the goal areas for Alpha 3",
+      "commit": "7169844f088e43fc8154193f93870add04a53a5f"
+    },
+    {
+      "id": "v1.6.0-alpha.2",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3261723,
+      "sha256": "a5e7c2d5f996568b11d6ba02ca55e05ffb485b57c1164ae76de399d4c69df322",
+      "file": "v1.6.0-alpha.2.html",
+      "changelog": "Add four animated fantasy courts and venue sound, retire the rebound wall for Alpha 2",
+      "commit": "b7e91ef593c8aea777f0a4bbe07bb9eeebd0d558"
+    },
+    {
+      "id": "v1.6.0-alpha.1",
+      "channel": "alpha",
+      "date": "2026-12-17",
+      "size": 3223170,
+      "sha256": "a23c74324625cf4d664fc24cf48862d9a3abc882518868232c5ebe4074b48dc3",
+      "file": "v1.6.0-alpha.1.html",
+      "changelog": "Add four home courts, a full-size tour and court-aware replays for v1.6 Alpha 1",
+      "commit": "099540709be7b0b9a396f1361518793b1931b1aa"
+    },
+    {
+      "id": "playtest-1",
+      "channel": "experimental",
+      "date": "2026-12-15",
+      "size": 3065201,
+      "sha256": "88a4a63de60ea2a5244300c08cce71871aaaf87925e9372bd0f3c7543ab94d71",
+      "file": "playtest-1.html",
+      "changelog": "Launch a standalone playable match with keyboard, controller and instant replay",
+      "commit": "aaa12330c49c3a7de1b98d9f2150cadaca93a5ed"
+    }
+  ]
+}

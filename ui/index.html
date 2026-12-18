@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dooramp '95 Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+<div class="splash">
+<section class="poster" aria-label="Dooramp '95">
+<img class="mast" src="art/mast.png" alt="Dooramp ’95 • National Dooramp League">
+<div class="actions">
+<div class="pick"><select id="version" aria-label="Game version"></select><span id="channel"></span></div>
+<button id="play"><img src="art/play.png" alt="Play"></button>
+<button class="sub" id="versions"><img src="art/versions.png" alt="Versions"></button>
+<button class="sub" id="settings"><img src="art/settings.png" alt="Settings"></button>
+</div>
+</section>
+<aside>
+<header><img src="art/news.png" alt="What's new"></header>
+<div class="news">
+<div class="row date"><strong id="latest"></strong><time></time></div>
+<button id="court" aria-label="Show next home court">
+<img id="photo" alt=""><span><img alt="" id="badge"><b id="caption"></b></span><i>›</i>
+</button>
+<article><h2 id="headline"></h2><p id="story"></p></article>
+<button class="bevel" id="notes"><img src="art/notes.png" alt="Release notes"><i>›</i></button>
+</div>
+</aside>
+</div>
+<footer><span id="ready"><b>✓</b> READY OFFLINE</span><span id="count"></span><em>DOORAMP '95 LAUNCHER</em></footer>
+</main>
+<dialog aria-labelledby="heading">
+<header><h1 id="heading"></h1><button id="close" aria-label="Close">×</button></header>
+<section id="library" hidden>
+<div class="row bar"><label><input type="checkbox" id="dev"> Show development builds</label><button data-action="import">Import HTML or ZIP</button></div>
+<div class="split">
+<div id="list"></div>
+<div class="detail">
+<h2 id="current"></h2><small id="info"></small>
+<div id="changes"></div>
+<div class="row"><button class="yellow" id="choose">Select</button><button id="manage"></button></div>
+<div class="row"><button data-action="files">Show file</button><button data-action="reset">Reset settings</button></div>
+</div></div>
+</section>
+<section id="options" hidden>
+<label class="setting">Game window<select id="width" aria-label="Game window size"></select></label>
+<label class="setting">Start fullscreen<input type="checkbox" id="fullscreen"></label>
+<label class="setting">Launcher sounds<input type="checkbox" id="sounds"></label>
+<h3>Private game updates</h3>
+<p id="source"></p>
+<div class="row tools"><button data-action="folder">Choose folder</button><button data-action="check">Check now</button><button data-action="disconnect">Disconnect</button></div>
+<p class="hint">New signed releases are added on startup and every 15 minutes while the launcher is open. Older versions stay available.</p>
+<div class="row"><small id="appVersion"></small><button class="yellow" id="done">Done</button></div>
+</section>
+<section id="release" hidden><div id="fullnotes"></div><button id="allversions" class="yellow">Browse versions</button></section>
+</dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="courts.js"></script><script src="../out/home.js"></script>
+</body></html>
