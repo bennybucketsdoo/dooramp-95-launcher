@@ -11,7 +11,8 @@
     "start": "npm run build && electron .",
     "test": "npm run build && node tools/test.mjs",
     "dist": "npm run build && electron-builder --win nsis portable --x64 --publish never",
-    "postdist": "node tools/launcher-entry.mjs"
+    "postdist": "node tools/starter.mjs",
+    "offline-entry": "node tools/launcher-entry.mjs"
   },
   "build": {
     "publish": null,

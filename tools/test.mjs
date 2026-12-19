@@ -5,8 +5,16 @@ import assert from 'node:assert/strict'
 const folder=resolve('.cache')
 mkdirSync(folder,{recursive:true})
 const testDir=mkdtempSync(join(folder,'run-'))
-const packed=process.argv.includes('--packaged')
-const app=await electron.launch({...(packed?{executablePath:resolve("dist/win-unpacked/Dooramp '95 Launcher.exe"),args:['--user-data-dir='+testDir]}:{args:['.']}),env:{...process.env,DOORAMP_TEST_PROFILE:testDir},timeout:15000})
+const starter=process.argv.includes('--starter')
+const packed=starter||process.argv.includes('--packaged')
+let exe=resolve("dist/win-unpacked/Dooramp '95 Launcher.exe")
+if(starter){
+ const {createHash}=await import('node:crypto')
+ const version=JSON.parse(readFileSync('package.json')).version
+ const key=createHash('sha256').update(readFileSync('dist/win-unpacked/resources/app.asar')).digest('hex').slice(0,12)
+ exe=join(process.env.LOCALAPPDATA,'Dooramp95','Launcher',version+'-'+key,"Dooramp '95 Launcher.exe")
+}
+const app=await electron.launch({...(packed?{executablePath:exe,args:['--user-data-dir='+testDir,...(starter?['--proxy-server=http://127.0.0.1:1']:[])]}:{args:['.']}),env:{...process.env,DOORAMP_TEST_PROFILE:testDir},timeout:15000})
 try{
  const home=await app.firstWindow({timeout:8000})
  home.setDefaultTimeout(4200)

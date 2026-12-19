@@ -1,21 +1,19 @@
 # Dooramp ’95 Launcher • Alpha 4
 
-## Open the launcher
+## Open or send the launcher
 
-In the **Dooramp 95 Launcher** folder, double-click **Dooramp '95 Launcher.exe**. It is the portable app. This PC also has an installed copy linked from the desktop.
+In **Dooramp 95 Launcher**, double-click **Dooramp '95 Launcher.exe**. This is the small Windows x64 starter. To send it through Discord, attach **Files/dist/Dooramp-95-Launcher-Discord.zip** (about 4.7 MB). Your friend should extract it and run the EXE. Only the starter is in the ZIP.
 
-Everything else lives in **Files**, including this Git checkout, the Brand folder, the Private Updates folder and Refresh Games.cmd. Run the commands below from **Files**. Running `npm run dist` refreshes the top-level EXE after packaging. To restore it from the current portable build, run `npm run postdist`.
+The first launch needs internet, GitHub access and about 700 MB of free space for setup. It downloads about 263 MB directly from the official Electron release and the original game repository. No GitHub account, Node installation or administrator access is required. The unsigned EXE uses Windows .NET Framework 4.8. Share only with intended players. Windows may show an unknown publisher warning.
 
-## Send a copy to a friend
+Setup checks SHA-256 hashes for Electron, game files and the launcher interface. It restores the three earliest games from embedded game code and the classic cover. Completed files stay in `%LOCALAPPDATA%\Dooramp95\Launcher`. If a download fails, **Retry** reuses verified files. Keep the EXE to launch again, including when offline. Deleting the cache will require a fresh download. Player profiles and settings live separately.
 
-Send **Dooramp '95 Launcher.exe** by itself. The same portable build and the installer are also available in `Files/dist`.
+The installed desktop shortcut on the owner PC still opens the full app. **Files** contains the private project, signing key, branding, build tools and optional signed folder updates. Keep that folder private. No compiled launcher is uploaded to GitHub.
 
-- **Dooramp95-Portable-1.0.0-alpha.4.exe** runs without installation. Allow time for extraction, particularly on the first run.
-- **Dooramp95-Setup-1.0.0-alpha.4.exe** installs into the current Windows account and creates an app shortcut.
+## Full offline alternatives
 
-Both are Windows x64 builds. Both include every game in this release. The game runs locally in embedded Chromium. Testers need no GitHub login, browser, server, Node installation or DOS files. The executable files are unsigned. Windows may display a publisher warning. Share through a trusted private channel. Recipients can copy the playable files, so share only with intended testers.
-
-Keep the project folder private. It contains publisher tools and a local signing key. The binaries contain the public verification key and no GitHub credentials.
+- **Files/dist/Dooramp95-Portable-1.0.0-alpha.4.exe** includes all 34 initial games and runs without setup downloads.
+- **Files/dist/Dooramp95-Setup-1.0.0-alpha.4.exe** installs the full offline app for the current Windows account.
 
 ## Cover art and icon
 
@@ -48,7 +46,7 @@ Only the owner PC has `%APPDATA%\\dooramp-95-launcher\\owner.json`. Its fields a
 
 ## Automatic game updates for players
 
-Send the Alpha 4 EXE once. It ships with 32 tags through v1.7.0 and the Summit and jersey variants. Earlier launchers need this one-time replacement to enable direct downloads. The optional installer works the same way.
+Send the starter ZIP once. Initial setup restores 32 tags through v1.7.0 and the Summit and jersey variants. Earlier launchers need this one-time replacement to enable direct downloads. The optional installer works the same way.
 
 At startup and every five minutes while idle, a player copy checks the public tags of [bennybucketsdoo/dooramp-95](https://github.com/bennybucketsdoo/dooramp-95/tags). Choose **Settings → Check now** to check immediately. Stable, alpha, beta and playtest tags are eligible. **Show development builds** controls visibility. The launcher keeps your current selection and previous versions, including removal preferences. Choose the new version when you want to play it. The game window stays offline.
 
@@ -64,7 +62,7 @@ The game repository, its branches, tags and history are public. Keep personal ma
 
 ## Build and distribute a launcher update
 
-Use Windows x64, Git, Node.js 24 with npm and a private checkout. The bundled releases and artwork are already in Git.
+Use Windows x64, .NET Framework 4.8, Git, Node.js 24 with npm and a private checkout. Run these commands from Files. The bundled releases and artwork are already in Git.
 
 ```powershell
 npm ci
@@ -76,6 +74,8 @@ npm run dist
 node tools/test.mjs --packaged --all
 Get-FileHash -Algorithm SHA256 -Path dist/*.exe
 ```
+
+The postdist step compiles the starter and replaces the top-level EXE. Run npm run postdist to regenerate the small EXE and Discord ZIP from an existing build. Run node tools/test.mjs --starter --all after first launch to check the downloaded runtime. The offline-entry script switches the top-level file to the full portable build if needed.
 
 For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.5` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
 
