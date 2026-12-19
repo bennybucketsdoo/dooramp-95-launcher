@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { resolve, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { readFileSync,mkdirSync,writeFileSync,copyFileSync } from 'node:fs'
-const game=resolve(process.argv[2]||'../Dooramp live 95')
+const game=resolve(process.argv[2]||process.env.DOORAMP_REPO||'../../Dooramp live 95')
 const {build}=createRequire(join(game,'package.json'))('esbuild')
 const script=(await build({plugins:[{name:'export-gold-type',setup(builder){
   builder.onLoad({filter:/[\\/]brand\.ts$/},args=>({loader:'ts',contents:readFileSync(args.path,'utf8')+'\nexport {logoPart}'}))
