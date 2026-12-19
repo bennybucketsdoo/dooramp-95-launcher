@@ -17,7 +17,7 @@ try{
  await snap('home')
  const all=JSON.parse(readFileSync('games/manifest.json')).versions
  assert.equal(await home.locator('#version option').count(),all.length)
- assert.equal(await home.locator('#version').inputValue(),'v1.6.0')
+ assert.equal(await home.locator('#version').inputValue(),'v1.7.0')
  await home.locator('#versions').click()
  await snap('library')
  await home.locator('#dev').uncheck()
@@ -29,7 +29,7 @@ try{
  await snap('settings')
  await home.locator('#done').click()
  const ids=process.argv.includes('--all')?all.map(g=>g.id):['v1.6.0','v1.6.0-beta.2','playtest-1']
- for(const id of [...ids,'v1.6.0']){
+ for(const id of [...ids,ids[0]]){
   await home.selectOption('#version',id)
   await home.waitForFunction(async id=>(await window.launcher.command('state')).data.prefs.selected===id,id)
   const open=app.waitForEvent('window',{timeout:7000})
@@ -53,7 +53,7 @@ try{
   assert.equal(data[9],'dooramp:')
   assert.equal(errors.length,0)
   if(id===ids[0]&&data[7]===null){
-    await win.evaluate(()=>localStorage.setItem('test','v1.6.0'))
+    await win.evaluate(()=>localStorage.setItem('test','saved'))
     await win.screenshot({path:join(folder,'game.png')})
     await win.keyboard.press('Enter')
     await win.waitForTimeout(300)
@@ -62,7 +62,7 @@ try{
     await win.waitForFunction(()=>!!document.fullscreenElement)
     await win.keyboard.press('f')
     await win.waitForFunction(()=>!document.fullscreenElement)
-  }else if(id==='v1.6.0')assert.equal(data[7],id)
+  }else if(id===ids[0])assert.equal(data[7],'saved')
   else assert.equal(data[7],null)
   await win.close()
   await home.waitForFunction(()=>document.visibilityState==='visible')

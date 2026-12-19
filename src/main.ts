@@ -1,3 +1,4 @@
+import { syncOnline } from './online'
 import { coverFor } from './covers'
 import { Discovery } from './discovery'
 import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, screen, session, shell } from 'electron'
@@ -15,7 +16,7 @@ const prefsPath=join(profile,'launcher.json')
 const ui=join(__dirname,'../ui')
 const homeURL=pathToFileURL(join(ui,'index.html')).href
 const icon=join(ui,'icon.ico')
-const defaults={selected:'v1.6.0',width:960,height:720,fullscreen:false,dev:true,sounds:false,folder:'',homeW:1100,homeH:575}
+const defaults={selected:'v1.7.0',width:960,height:720,fullscreen:false,dev:true,sounds:false,folder:'',homeW:1100,homeH:575}
 let prefs={...defaults}
 let home:BrowserWindow,game:BrowserWindow|undefined,library:Library
 let checking=false,quitting=false
@@ -121,7 +122,7 @@ const ownerFile=join(profile,'owner.json')
 let owner:Discovery|undefined
 let cloud=false
 let localBusy=false
-const sources={local:'',git:'',github:''}
+const sources={local:'',git:'',github:'',feed:'Checking GitHub for game updates…'}
 function openSources(){
   if(!existsSync(ownerFile))return
   try{
@@ -130,7 +131,7 @@ function openSources(){
     owner=new Discovery(library,config.project,join(profile,'release-mirror.git'))
     cloud=config.github===true
     sources.local='Checking local builds…'
-    if(cloud)sources.github='Checking GitHub…'
+    if(cloud){sources.github='Checking GitHub…';sources.feed=''}
   }catch{sources.local='Check owner.json'}
 }
 function reconcile(before:Release[],message=''){
@@ -178,9 +179,19 @@ async function check(manual:boolean){
         sources.github='GitHub unavailable • retrying automatically'
         if(manual)warning='GitHub unavailable. Check your connection and Git sign-in.'
       }
+    }else{
+      try{
+        const {failed}=await syncOnline(library)
+        sources.feed=failed.length?'Could not verify '+failed[0]+' • retrying':
+          'GitHub checked '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+        if(manual&&failed.length)warning=sources.feed
+      }catch{
+        sources.feed='GitHub unavailable • retrying automatically'
+        if(manual)warning='Update unavailable. Your installed games are ready to play.'
+      }
     }
     const n=reconcile(before,warning||(manual&&!local?'No new builds found.':''))
-    if(!n&&owner)notify('')
+    if(!n&&!warning)notify('')
   }finally{checking=false}
 }
 async function command(action:string,arg:unknown){
@@ -269,7 +280,7 @@ async function start(){
     home.on('focus',()=>{if(!game)void scanLocal()})
     setInterval(()=>{if(!game)void scanLocal()},10_000).unref()
   }
-  setInterval(()=>{if(!game)void check(false)},(owner?5:15)*60_000).unref()
+  setInterval(()=>{if(!game)void check(false)},5*60_000).unref()
 }
 app.on('before-quit',()=>quitting=true)
 app.on('window-all-closed',()=>app.quit())

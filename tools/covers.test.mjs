@@ -51,7 +51,7 @@ test('desktop selection, Versions dialog, reopening with the last choice',async(
         assert.ok(bg.endsWith((cover==='classic'?'cover.png':'cover-1.7.png')+'")'),bg)
       }
       if(i===0){
-        await check('v1.6.0','classic')
+        await check('v1.7.0','david')
         for(const [id,cover] of [['v1.7.0-alpha.5','david'],['v1.7.0-alpha.4','classic'],['v1.7.0-beta.1','david'],['v1.0.0','classic']]){
           await page.selectOption('#version',id)
           await check(id,cover)

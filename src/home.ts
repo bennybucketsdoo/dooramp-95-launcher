@@ -93,7 +93,9 @@ function render(){
   el('appVersion').textContent='Dooramp ’95 Launcher  '+state.version
   const status=Object.values(state.sources).filter(Boolean).join('  •  ')
   el('source').textContent=[status,prefs.folder].filter(Boolean).join('  /  ')||'Choose a private shared folder containing signed Dooramp releases.'
-  if(status)el('schedule').textContent='Local files and Git tags refresh every 10 seconds. GitHub checks at launch and every 5 minutes. Untagged builds appear under Experimental.'
+  el('schedule').textContent=state.sources.github
+    ? 'Local builds refresh every 10 seconds. GitHub tags sync at launch and every 5 minutes while idle.'
+    : 'New GitHub tags download at startup and every 5 minutes while idle, including alphas and betas. No folder required.'
   document.querySelector<HTMLButtonElement>('[data-action="check"]')!.disabled=!status&&!prefs.folder
   document.querySelector<HTMLButtonElement>('[data-action="disconnect"]')!.disabled=!prefs.folder
 

@@ -195,18 +195,18 @@ export class Library {
 
   // A local work-in-progress can become a tag later. Preserve its partition
   // (keyed by digest), removal preference and all different builds.
-  discover(bytes:Buffer,date:string,notes:string,tag='',commit?:string):string|undefined {
+  discover(bytes:Buffer,date:string,notes:string,tag='',commit?:string,keepTag=false):string|undefined {
     if(!bytes.length||bytes.length>maxGame)return
     const sha256=hash(bytes)
     const games=this.list()
     const same=games.find(v=>v.sha256===sha256)
-    if(same&&(!same.preview||!tag))return
+    if(same&&(!same.preview||!tag)&&!keepTag)return
     const html=bytes.toString('utf8')
     if(!/<canvas\b/i.test(html)||!/<script\b/i.test(html)||!/dooramp/i.test(html)||
       !/<\/html>\s*$/i.test(html)||/<(?:script|link|img)\b[^>]*(src|href)\s*=\s*["'](?!data:)/i.test(html))return
     const collision=games.find(v=>v.id.toLowerCase()===tag.toLowerCase())
     const official=tag&&!collision
-    if(!official&&same)return
+    if(!official&&(same||keepTag))return
     const embedded=html.match(/\bv(\d+\.\d+\.\d+(?:-(?:alpha|beta)\.[\d.]+)?)/i)?.[1]
     const base=tag||(embedded?'v'+embedded.slice(0,44):'local')
     const id=official?tag:base+'-build.'+sha256.slice(0,10)
@@ -216,8 +216,8 @@ export class Library {
     if(games.some(g=>g.id===id))throw Error('Build ID conflict')
     this.cache(v,bytes)
     this.save({
-      versions:[...this.state.versions.filter(g=>g.id!==same?.id),v],
-      removed:this.state.removed.map(old=>old===same?.id?id:old)
+      versions:[...this.state.versions.filter(g=>!same?.preview||g.id!==same.id),v],
+      removed:this.state.removed.map(old=>same?.preview&&old===same.id?id:old)
     })
     return id
   }

@@ -1,4 +1,4 @@
-# Dooramp ’95 Launcher • Alpha 3
+# Dooramp ’95 Launcher • Alpha 4
 
 ## Open the launcher
 
@@ -10,8 +10,8 @@ Everything else lives in **Files**, including this Git checkout, the Brand folde
 
 Send **Dooramp '95 Launcher.exe** by itself. The same portable build and the installer are also available in `Files/dist`.
 
-- **Dooramp95-Portable-1.0.0-alpha.3.exe** runs without installation. Allow time for extraction, particularly on the first run.
-- **Dooramp95-Setup-1.0.0-alpha.3.exe** installs into the current Windows account and creates an app shortcut.
+- **Dooramp95-Portable-1.0.0-alpha.4.exe** runs without installation. Allow time for extraction, particularly on the first run.
+- **Dooramp95-Setup-1.0.0-alpha.4.exe** installs into the current Windows account and creates an app shortcut.
 
 Both are Windows x64 builds. Both include every game in this release. The game runs locally in embedded Chromium. Testers need no GitHub login, browser, server, Node installation or DOS files. The executable files are unsigned. Windows may display a publisher warning. Share through a trusted private channel. Recipients can copy the playable files, so share only with intended testers.
 
@@ -25,7 +25,7 @@ The Brand folder contains the transparent game wordmark at 276 × 130 and 2208 �
 
 ## Play
 
-1. Start the launcher. The default is v1.6.0 at 960 × 720, scaled to fit smaller desktops.
+1. Start the launcher. The default is v1.7.0 at 960 × 720, scaled to fit smaller desktops.
 2. Choose a game in the dropdown or press **V** to browse Versions. Development builds are visible by default for playtesting. **S** opens Settings and **R** opens release notes.
 3. Choose **PLAY**. Use the in-game controls, including **F** to toggle fullscreen. **F11** and **Alt+Enter** are also available. **Alt+F4** or closing the game returns to the launcher.
 4. Click the court picture to see another court and team badge. The gallery does not change your game settings.
@@ -40,24 +40,25 @@ The launcher remembers the selected game, display preferences and menu sound pre
 
 The Windows account used to develop the game has a local owner profile. On startup it scans the game repository, Play, Release and each immediate release folder. The scan repeats every 10 seconds while the launcher is idle and when it regains focus. Use **Settings → Check now** for an immediate scan. The same screen shows GitHub check status. GitHub checks run on startup and every five minutes while the launcher is idle. After an offline period, the next successful check catches up.
 
-The launcher reads Git tags and branch heads using a separate bare mirror in the user profile. It uses Git for Windows and the existing Git Credential Manager login for bennybucketsdoo. No checkout, writes to the game project, repository token or remote publication is required. It loads playable HTML from the tagged commit or branch tip. A commit with source only still needs a standalone game build.
+The launcher reads Git tags and branch heads using a separate bare mirror in the user profile. It uses Git for Windows and the existing Git Credential Manager login for bennybucketsdoo. The checks leave the game checkout untouched. It loads playable HTML from the tagged commit or branch tip. A commit with source only still needs a standalone game build.
 
 **Versions → Show development builds** reveals alphas, betas and Experimental. Untagged builds also appear at the top of the dropdown with short content hashes. The launcher keeps different builds with the same version number and ignores duplicate copies. Giving a local build a new tag preserves its existing game profile. Deliberately removed versions stay removed. The home page highlights the latest named release visible under your filter. Click the yellow version in What's New to select it. Updating the list leaves your last selection alone.
 
 Only the owner PC has `%APPDATA%\\dooramp-95-launcher\\owner.json`. Its fields are `project` (absolute path to the game checkout) and `github` (true or false). Move this file out of the profile with the launcher closed to turn off both sources. To change computers, recreate it with the correct local path, install Git for Windows in its default folder and sign in to Git Credential Manager as bennybucketsdoo. Never distribute your user profile.
 
-**Private distribution remains separate.** Local and untagged previews stay on the owner PC. Use Refresh Games to publish official tagged game updates to the private folder. A newly downloaded launcher includes the 30 tags available at packaging time plus the Summit and jersey variants. Friends receive only bundled versions, manually imported games and any signed releases they choose to sync. They never need a GitHub login.
+## Automatic game updates for players
 
-## Send new games privately
+Send the Alpha 4 EXE once. It ships with 32 tags through v1.7.0 and the Summit and jersey variants. Earlier launchers need this one-time replacement to enable direct downloads. The optional installer works the same way.
 
-The game repository and launcher repository remain private. A tester can continue playing indefinitely without configuring updates.
+At startup and every five minutes while idle, a player copy checks the public tags of [bennybucketsdoo/dooramp-95](https://github.com/bennybucketsdoo/dooramp-95/tags). Choose **Settings → Check now** to check immediately. Stable, alpha, beta and playtest tags are eligible. **Show development builds** controls visibility. The launcher keeps your current selection and previous versions, including removal preferences. Choose the new version when you want to play it. The game window stays offline.
 
-1. On the owner PC, publish a new game tag in `bennybucketsdoo/dooramp-95` containing `Play/Dooramp 95.html`. Use a new version ID like `v1.6.1` or `v2.0.0-beta.1`. Include the short release notes in `docs/Update log.txt` when available.
-2. Double-click **Refresh Games.cmd** here. It fetches game tags with the bennybucketsdoo account in a separate bare Git cache, checks the game files and writes the signed **Private Updates** folder. It leaves your game branch and published executables untouched.
-3. Privately share just the contents of **Private Updates** through a read-only synced folder, or send a copy privately for manual extraction. Keep the HTML files, `manifest.json` and `manifest.sig` together. The signing tool can also target an existing synced folder directly with `node tools/refresh.mjs "D:\\Dooramp Updates"`. Use a dedicated empty folder on first publication.
-4. On each tester PC choose **Settings → Choose folder** and select that local folder. The launcher checks immediately, on startup and every 15 minutes while idle. **Check now** forces a check. A manually delivered folder must be refreshed manually for later releases. A synced folder updates as the sync client delivers files. Keep the folder available offline. **Disconnect** stops checks and retains installed games.
+For each release, push a new tag such as `v1.8.0-alpha.1` or `v1.8.0` to the original game repository. Include a self-contained `Play/Dooramp 95.html` or `Release/Dooramp 95.html` and optionally `docs/Update log.txt` at that commit. The launcher reads GitHub's tag list, checks the commit and file tree, downloads the exact file from that commit over HTTPS and verifies its length and Git blob ID. It records a SHA-256 digest for offline play. Reusing a tag never replaces an installed game. A formal GitHub Release or an online owner PC is unnecessary. Branch-only builds stay out of the player auto-updater.
 
-The tester copy does not contact GitHub. New releases are copied into the local library after verification. It does not automatically launch new games, replace IDs, remove older games or restore games a tester deliberately removed. Retry a rejected update after the folder has finished syncing. Game updates never install executable launcher updates.
+The game repository, its branches, tags and history are public. Keep personal material and credentials out of all commits. The launcher project stays private. The updater trusts the game repository and GitHub over HTTPS. It never downloads an EXE. If GitHub is unavailable or rate-limited, installed games still work and the next check retries. No GitHub credential is included.
+
+## Optional signed folder updates
+
+**Refresh Games.cmd** refreshes the next bundle and signs the local **Private Updates** folder. It reads your game tags using a separate Git cache. To transfer builds without internet, copy that folder to the other computer. Choose **Settings → Choose folder** and select the folder containing the HTML files, `manifest.json` and `manifest.sig`. **Remove folder** disconnects that folder. Automatic GitHub checks continue. Keep the signing key and owner profile on your own PC.
 
 **Owner key backup** — Preserve `.cache/publisher.pem` in a separate encrypted backup. It is intentionally excluded from Git and all distributions. Existing launchers trust that key's public counterpart. Losing the private key would require a new launcher release to change trust. Avoid clearing the entire .cache folder. A clean checkout can build the launcher without the key.
 
@@ -68,7 +69,7 @@ Use Windows x64, Git, Node.js 24 with npm and a private checkout. The bundled re
 ```powershell
 npm ci
 npm run build
-node --test tools/library.test.mjs tools/sync.test.mjs
+node --test tools/library.test.mjs tools/sync.test.mjs tools/online.test.mjs tools/covers.test.mjs
 node tools/preferences.test.mjs
 node tools/test.mjs --all
 npm run dist
@@ -76,7 +77,7 @@ node tools/test.mjs --packaged --all
 Get-FileHash -Algorithm SHA256 -Path dist/*.exe
 ```
 
-For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.4` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
+For a new launcher build, bump the package version with `npm version --no-git-tag-version 1.0.0-alpha.5` or your intended release number before packaging. Review and commit the updated lockfile, catalog and games to the private launcher repository. Share the new portable EXE or installer with testers separately. The build script disables automatic publication. Retain the app ID and product name across upgrades. The installer and portable app use the same packaged Windows profile. Leave the unpacked EXE with its DLLs and resources if using that build locally.
 
 For local game integration without GitHub, use `node tools/bundle.mjs "../../Dooramp live 95"`, then `node tools/publish.mjs "Private Updates"` on the owner PC. A release catalog records version ID, channel, date, changelog, filename, byte length, SHA-256 and commit. A detached Ed25519 signature covers the exact catalog bytes. The publisher refuses missing historical entries and changed files. Each new standalone release needs its own ID. Bundling refreshes the next installer; rebuilding is optional for existing testers connected to the feed.
 

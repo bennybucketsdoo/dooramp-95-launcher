@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "id": "v1.7.0",
+      "channel": "stable",
+      "date": "2026-12-18",
+      "size": 3572656,
+      "sha256": "a2a1e23def1cdbc4d18cdaefa901ea66993f30760bc2fe02a83b053192bc51b9",
+      "file": "v1.7.0.html",
+      "changelog": "DOORAMP ’95 v1.7.0\n\nWhat’s new since v1.6\n\nMOBILE CONTROLS\n• Turn your phone sideways to put the controls beside the court. In portrait they sit below it. Pick Small, Medium or Large in Options > Touch size.\n• Buttons change names as you play. Hold Drop through Pop Up to make the ball live. On defense, look for Block, Steal and Switch.\n• Tap Kick or lift your thumb from Release when the button turns green. Turn Shot timing off to hide the meter and glow.\n\nGAMEPLAY\n• Each play starts the League clock when the ball first touches the mat or springs. Ground contact outside pauses it. Airborne saves and wall rebounds keep time running.\n• CPU teammates give the ball carrier more room. Defenders spread out to cover passing lanes. Three-point headers are rarer, and Easy opponents react later and miss more often.\n\nPLAYERS AND CROWDS\n• All 58 players have individual looks, higher jersey collars, moving hair and new expressions. Watch their reactions to misses and calls. Open Team Photos to rotate or zoom in on any of the 15 rosters.\n• Eli Huntsman plants both hands for a last-second save at the edge of the mat. Find The Huntsman, Los Vatos and Frank’s FNPHTW in Replay Booth.\n• Fans react to lead changes and close saves. Listen for bigger cheers when the score is close in the fourth quarter or overtime.\n\nCOVER AND COURTS\n• David Anderegg takes the cover in his No. 9 BDT’s jersey.\n• All 15 domes have a full lower row of triangles. The goal opening and shot physics stay the same.\n• Look below the tractor on The Berry Farm for Money Down the Drain.",
+      "commit": "673432f97c1b0bf7ce21c4b4761172ddd527077a"
+    },
+    {
       "id": "v1.6.0",
       "channel": "stable",
       "date": "2026-12-17",
@@ -109,6 +119,16 @@
       "file": "v1.0.0.html",
       "changelog": "Ship the guided full rally, real hand tips, Pro match proof and offline play guide",
       "commit": "b390da10d5e446923c52fdbd87a865cce3c614c3"
+    },
+    {
+      "id": "v1.7.0-beta.2",
+      "channel": "beta",
+      "date": "2026-12-18",
+      "size": 3572688,
+      "sha256": "461020b6f6006a3716919bc2fbf7e7de77d1a13102b1b7f7e3d6bf2f2c84808a",
+      "file": "v1.7.0-beta.2.html",
+      "changelog": "DOORAMP ’95 v1.7 BETA 2\n\n• On mobile, tap Kick or lift your thumb from Release when the button turns green. Choose Small, Medium or Large in Options > Touch size. Turn Shot timing off to hide the meter and glow.\n• CPU teammates give the ball carrier more room. Defenders cover passing lanes.\n• Watch players react to missed shots and calls. Fans clap more when the score is close in the fourth quarter or overtime.\n• Touch controls are here. Turn your phone sideways to move with your left thumb and play the ball with your right. In portrait, the controls sit below the court. Desktop controls stay the same.\n• Buttons change names as you play. Hold Drop through Pop Up before the ball is live. Once it's live, tap Drop and then Kick on green. On defense, look for Block, Steal and Switch.\n• The League clock starts when the ball first touches the trampoline each play. Ground contact outside pauses it. Airborne saves and wall rebounds keep time running.\n• CPU teams go for fewer three-point headers. Easy opponents react later, challenge fewer shots and miss more often.\n• What’s New opens on Beta 2 and covers only changes since v1.6. Tap Team Photos to see all 15 rosters, turn the lineup or zoom in.\n\nAlso in v1.7\n\n• All 58 players have individual looks, higher jersey collars, moving hair and new expressions. Watch the crowd react to lead changes and close saves.\n• Eli Huntsman plants both hands for a last-second save at the edge of the mat. Find The Huntsman, Los Vatos and Frank’s FNPHTW in Replay Booth.\n• All 15 domes have a full lower row of triangles. The goal opening and shot physics stay the same. Look below the tractor on The Berry Farm for Money Down the Drain.\n• David Anderegg takes the cover in his No. 9 BDT’s jersey.",
+      "commit": "69fe481ce052086ccb6393454095d30bd8a6fdc3"
     },
     {
       "id": "v1.7.0-beta.1",
