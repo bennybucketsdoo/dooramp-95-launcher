@@ -3,20 +3,23 @@ import { test } from 'node:test'
 import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { _electron as electron } from 'playwright-core'
-import { versionCover, coverFor } from '../out/covers.js'
-
-test('cover cutoff, numbered prereleases, local revisions and imports',()=>{
-  for(const id of ['playtest-1','v1.6.0','v1.7.0-alpha.2-jerseys','v1.7.0-alpha.4','v1.7.0-alpha.4.9','v1.7.0-alpha.4-build.acb'])
-    assert.equal(versionCover(id),'classic',id)
-  for(const id of ['v1.7.0-alpha.5','v1.7.0-alpha.5-build.abc','v1.7.0-alpha.10','v1.7.0-beta.1','v1.7.0-beta.2-build.123','v1.7.0','v1.7.1-alpha.1','v1.10.0','v2.0.0'])
-    assert.equal(versionCover(id),'david',id)
-  for(const v of JSON.parse(readFileSync('games/manifest.json')).versions){
+import { extractCover } from '../out/covers.js'
+import { createHash } from 'node:crypto'
+const manifest=JSON.parse(readFileSync('games/manifest.json')).versions
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
+test('each standalone game supplies its own image, including legacy scripts',()=>{
+  for(const v of manifest){
     const html=readFileSync('games/'+v.file)
-    const raw=html.toString().match(/<img[^>]+id="cover"[^>]+src="data:image\/png;base64,([^"]+)"/)
-    if(!raw)continue
-    const expected=Buffer.from(raw[1],'base64').equals(readFileSync('ui/art/cover-1.7.png'))?'david':'classic'
-    assert.equal(versionCover(v.id),expected,v.id)
-    assert.equal(coverFor('local-'+v.sha256,()=>html),expected,v.id+' import')
+    const art=extractCover(html)
+    assert.ok(art,v.id)
+    assert.ok(html.includes(art.bytes.toString('base64')),v.id)
+    assert.equal(art.mime,'image/png')
+  }
+  const png=readFileSync('Brand/Dooramp-95-Icon.png')
+  const fake=Buffer.from('<img src="data:image/png;base64,'+png.toString('base64')+'" id="cover">')
+  assert.deepEqual(extractCover(fake).bytes,png)
+  for(const src of ['https://example.org/test','file:///image','data:image/svg+xml;base64,abc','data:image/png;base64,xxxx']){
+    assert.equal(extractCover(Buffer.from('<img id="cover" src="'+src+'">')),undefined)
   }
 })
 test('Windows icon and transparent logo',()=>{
@@ -45,26 +48,41 @@ test('desktop selection, Versions dialog, reopening with the last choice',async(
     try{
       const page=await app.firstWindow()
       page.setDefaultTimeout(9000)
-      const check=async (id,cover)=>{
-        await page.waitForFunction(({id,cover})=>document.querySelector('#version').value===id&&document.querySelector('.poster').dataset.cover===cover,{id,cover})
-        const bg=await page.locator('.poster').evaluate(el=>getComputedStyle(el).backgroundImage)
-        assert.ok(bg.endsWith((cover==='classic'?'cover.png':'cover-1.7.png')+'")'),bg)
+      async function check(id,html=readFileSync('games/'+id+'.html')){
+        const digestId=digest(html)
+        await page.waitForFunction(({id,digestId})=>{
+          const image=document.querySelector('#cover')
+          return document.querySelector('#version').value===id&&image.src==='dooramp://cover/'+digestId&&
+            image.complete&&!image.hidden&&image.naturalWidth>0
+        },{id,digestId})
+        const art=extractCover(html)
+        assert.equal(await page.locator('#cover').evaluate(image=>image.naturalWidth),art.bytes.readUInt32BE(16))
       }
       if(i===0){
-        await check('v1.7.0','david')
-        for(const [id,cover] of [['v1.7.0-alpha.5','david'],['v1.7.0-alpha.4','classic'],['v1.7.0-beta.1','david'],['v1.0.0','classic']]){
+        await check('v1.7.1')
+        for(const id of ['v1.7.0-alpha.5','v1.7.0-alpha.4','v1.8.0-beta.1','v1.0.0']){
           await page.selectOption('#version',id)
-          await check(id,cover)
+          await check(id)
         }
         await page.screenshot({path:'.cache/classic-home.png',animations:'disabled'})
         await page.click('#versions')
         await page.click('[data-id="v1.7.0-alpha.5"]')
         await page.click('#choose')
       }
-      await check('v1.7.0-alpha.5','david')
+      await check('v1.7.0-alpha.5')
       if(i===1){
         await page.waitForTimeout(450)
         await page.screenshot({path:'.cache/david-home.png',animations:'disabled'})
+        if(process.env.CHECK_GAME_FILE){
+          const file=resolve(process.env.CHECK_GAME_FILE)
+          await app.evaluate(({dialog},file)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[file]})},file)
+          await page.click('#versions')
+          await page.click('[data-action="import"]')
+          await page.waitForFunction(()=>document.querySelector('#version').value.startsWith('local-'))
+          await page.click('#close')
+          await check(await page.locator('#version').inputValue(),readFileSync(file))
+          await page.screenshot({path:'.cache/imported-cover.png',animations:'disabled'})
+        }
       }
     }finally{await app.close()}
   }

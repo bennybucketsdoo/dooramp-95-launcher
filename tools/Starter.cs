@@ -15,7 +15,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Dooramp '95 Launcher")]
 [assembly: AssemblyProduct("Dooramp '95 Launcher")]
-[assembly: AssemblyVersion("1.0.0.4")]
+[assembly: AssemblyVersion("1.0.0.5")]
 
 sealed class Starter : Form {
     const string Title = "Dooramp '95 Launcher";
@@ -38,7 +38,7 @@ sealed class Starter : Form {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-        using(var guard = new Mutex(false,@"Local\Dooramp95StarterAlpha4")) {
+        using(var guard = new Mutex(false,@"Local\Dooramp95StarterAlpha5")) {
             try { if(!guard.WaitOne(0))return; } catch(AbandonedMutexException){}
             try { Application.Run(new Starter()); } finally { guard.ReleaseMutex(); }
         }
@@ -227,7 +227,7 @@ sealed class Starter : Form {
         bool needZip=missing.Count>0&&!Valid(runtimeZip,config[2]);
         complete=0;
         total=pending.Sum(f=>Int64.Parse(f[2]))+(needZip?158580937L:0L);
-        if(needZip)Download("Downloading Electron for Windows","https://github.com/electron/electron/releases/download/v"+config[7]+"/"+config[1],runtimeZip,256000000,config[2]);
+        if(needZip)Download("Downloading Electron for Windows","https://github.com/electron/electron/releases/download/v"+config[6]+"/"+config[1],runtimeZip,256000000,config[2]);
         if(missing.Count>0){
             Report("Preparing the Windows runtime","Verifying Electron and unpacking the runtime files.",(double)complete/Math.Max(1,total));
             using(var zip=ZipFile.OpenRead(runtimeZip)){
@@ -256,7 +256,7 @@ sealed class Starter : Form {
             Assemble(GamePath(id),row[3],assets[id+".0"],text,assets[id+".1"]);
         }
         Assemble(Path.Combine(games,"manifest.json"),config[4],assets["manifest.json"]);
-        Assemble(Path.Combine(root,"resources","app.asar"),config[3],assets["app.0"],ImageData(config[6]),assets["app.1"],classic,assets["app.2"]);
+        Assemble(Path.Combine(root,"resources","app.asar"),config[3],assets["app.asar"]);
         return RuntimePath("electron.exe");
     }
 }

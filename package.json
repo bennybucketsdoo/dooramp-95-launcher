@@ -1,10 +1,10 @@
 {
   "name": "dooramp-95-launcher",
-  "version": "1.0.0-alpha.4",
+  "version": "1.0.0-alpha.5",
   "private": true,
   "description": "Offline version library for Dooramp '95",
   "author": "bennybucketsdoo",
-  "main": "out/main.js",
+  "main": "out/bootstrap.js",
   "scripts": {
     "bundle": "node tools/bundle.mjs",
     "build": "tsc",
@@ -12,6 +12,7 @@
     "test": "npm run build && node tools/test.mjs",
     "dist": "npm run build && electron-builder --win nsis portable --x64 --publish never",
     "postdist": "node tools/starter.mjs",
+    "launcher-release": "node tools/launcher-release.mjs",
     "offline-entry": "node tools/launcher-entry.mjs"
   },
   "build": {
@@ -23,6 +24,7 @@
       "ui/**/*",
       "package.json",
       "!ui/**/*.ts",
+      "!ui/art/cover*.png",
       "!out/**/*test*"
     ],
     "extraResources": [

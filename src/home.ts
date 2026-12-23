@@ -1,6 +1,6 @@
 type GameInfo = import('./library').Release
 type Settings = {selected:string,dev:boolean,width:number,height:number,fullscreen:boolean,sounds:boolean,folder:string}
-type Snapshot = {cover:import('./covers').Cover,versions:GameInfo[],prefs:Settings,version:string,sources:Record<string,string>}
+type Snapshot = {launcherStatus:string,cover:string,versions:GameInfo[],prefs:Settings,version:string,sources:Record<string,string>}
 interface Window{
   launcher:{command:(action:string,arg?:unknown)=>Promise<{error?:string,data:Snapshot}>,onStatus:(fn:(message:string)=>void)=>void}
   courts:Record<string,{name:string,club:string|null}>
@@ -52,7 +52,14 @@ function showCourt(){
 el('court').onclick=()=>{courtIndex++;showCourt()}
 function render(){
   const {versions,prefs}=state
-  document.querySelector<HTMLElement>('.poster')!.dataset.cover=state.cover
+  const poster=el<HTMLImageElement>('cover')
+  if(poster.dataset.cover!==state.cover){
+    poster.dataset.cover=state.cover
+    poster.hidden=!state.cover
+    poster.onerror=()=>{poster.hidden=true}
+    if(state.cover)poster.src='dooramp://cover/'+state.cover
+    else poster.removeAttribute('src')
+  }
   const current=versions.find(v=>v.id===prefs.selected)
   const installed=visible().filter(v=>v.installed)
   const groupOf=(g:GameInfo)=>g.preview?'untagged builds':g.channel
@@ -90,6 +97,7 @@ function render(){
     widthPicker.add(new Option('Custom • '+prefs.width+' × '+prefs.height,'custom'))
     widthPicker.value='custom'
   }
+  el('launcherStatus').textContent=state.launcherStatus
   el('appVersion').textContent='Dooramp ’95 Launcher  '+state.version
   const status=Object.values(state.sources).filter(Boolean).join('  •  ')
   el('source').textContent=[status,prefs.folder].filter(Boolean).join('  /  ')||'Choose a private shared folder containing signed Dooramp releases.'

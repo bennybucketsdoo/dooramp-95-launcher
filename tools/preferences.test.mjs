@@ -57,7 +57,7 @@ await run(async(app,home,send,play)=>{
   await app.evaluate(({dialog})=>{dialog.showMessageBox=async()=>({response:1,checkboxChecked:false})})
   await send('reset',id)
   const fresh=await play()
-  assert.equal(await fresh.evaluate(()=>localStorage.getItem('reset-marker')),null)
+  assert.equal(await fresh.evaluate(()=>localStorage.getItem('reset-marker')),'saved')
   await fresh.close()
   await home.waitForFunction(()=>document.visibilityState==='visible')
   const removed=await send('remove',id)

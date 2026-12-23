@@ -2,7 +2,6 @@
 import { chromium } from 'playwright-core'
 import { createRequire } from 'node:module'
 import { resolve, join } from 'node:path'
-import { execFileSync } from 'node:child_process'
 import { readFileSync,mkdirSync,writeFileSync,copyFileSync } from 'node:fs'
 const game=resolve(process.argv[2]||process.env.DOORAMP_REPO||'../../Dooramp live 95')
 const {build}=createRequire(join(game,'package.json'))('esbuild')
@@ -78,12 +77,7 @@ try{
  writeFileSync('Brand/Dooramp-95-Logo-native.png',decode('brand'))
  copyFileSync('ui/icon.ico','Brand/Dooramp-95.ico')
  copyFileSync('ui/art/icon.png','Brand/Dooramp-95-Icon.png')
- // Pin both covers to their releases. The current working game's art can change.
- for(const [tag,name] of [['v1.7.0-alpha.4','cover'],['v1.7.0-alpha.5','cover-1.7']]){
-   const data=execFileSync('git',['-C',game,'cat-file','blob',tag+':src/assets/cover.png'],{windowsHide:true,maxBuffer:8*1024**2})
-   writeFileSync('ui/art/'+name+'.png',data)
- }
- if(process.argv.includes('--brand-only'))console.log('Exported covers, icon and wordmark')
+ if(process.argv.includes('--brand-only'))console.log('Exported icon and wordmark')
  else{
  for(const [name,data] of Object.entries(art)){
    if(!name.startsWith('icon-')&&name!=='brand-large')writeFileSync('ui/art/'+name+'.png',Buffer.from(data,'base64'))

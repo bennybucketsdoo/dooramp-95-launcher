@@ -1,15 +1,14 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' dooramp:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Dooramp '95 Launcher</title>
-<link rel="preload" as="image" href="art/cover.png">
-<link rel="preload" as="image" href="art/cover-1.7.png">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <main>
 <div class="splash">
 <section class="poster" aria-label="Dooramp '95">
+<img id="cover" alt="" hidden>
 <img class="mast" src="art/mast.png" alt="Dooramp ’95 • National Dooramp League">
 <div class="actions">
 <div class="pick"><select id="version" aria-label="Game version"></select><span id="channel"></span></div>
@@ -42,18 +41,18 @@
 <h2 id="current"></h2><small id="info"></small>
 <div id="changes"></div>
 <div class="row"><button class="yellow" id="choose">Select</button><button id="manage"></button></div>
-<div class="row"><button data-action="files">Show file</button><button data-action="reset">Reset settings</button></div>
+<div class="row"><button data-action="files">Show file</button></div>
 </div></div>
 </section>
 <section id="options" hidden>
 <label class="setting">Game window<select id="width" aria-label="Game window size"></select></label>
 <label class="setting">Start fullscreen<input type="checkbox" id="fullscreen"></label>
 <label class="setting">Launcher sounds<input type="checkbox" id="sounds"></label>
-<h3>Automatic game updates</h3>
+<h3>Game and launcher updates</h3>
 <p id="source"></p>
 <div class="row tools"><button data-action="folder">Choose folder</button><button data-action="check">Check now</button><button data-action="disconnect">Remove folder</button></div>
 <p class="hint" id="schedule">New GitHub releases are added on startup and every 5 minutes while idle. Older versions stay available.</p>
-<div class="row"><small id="appVersion"></small><button class="yellow" id="done">Done</button></div>
+<div class="row"><div class="appInfo"><small id="appVersion"></small><small id="launcherStatus"></small></div><button data-action="reset">Reset shared game settings</button><button class="yellow" id="done">Done</button></div>
 </section>
 <section id="release" hidden><div id="fullnotes"></div><button id="allversions" class="yellow">Browse versions</button></section>
 </dialog>

@@ -23,12 +23,11 @@ const catalog=read('games/manifest.json')
 const {versions}=JSON.parse(catalog)
 const files={'manifest.json':catalog}
 const rows=[]
-const classic=read('ui/art/cover.png'),modern=read('ui/art/cover-1.7.png')
-const first=app.indexOf(modern),second=app.indexOf(classic)
-assert(first>=0&&second>=first+modern.length)
-files['app.0']=app.subarray(0,first)
-files['app.1']=app.subarray(first+modern.length,second)
-files['app.2']=app.subarray(second+classic.length)
+// The cover is part of each game. Reuse one game-provided PNG solely for
+// rebuilding the three early HTML files that predate standalone Git assets.
+const {extractCover}=await import('../out/covers.js')
+const classic=extractCover(read('games/playtest-1.html')).bytes
+files['app.asar']=app
 const legacy=new Set(['playtest-1','v1.0.0','v1.1.0'])
 for(const v of versions){
   assert.match(v.id,/^[a-zA-Z0-9][a-zA-Z0-9.-]*$/)
@@ -68,7 +67,7 @@ function collect(folder){
 collect('')
 files['runtime.txt']=Buffer.from(runtimeFiles.join('\n'))
 files['games.txt']=Buffer.from(rows.join('\n'))
-files['config.txt']=Buffer.from([version,filename,digest,sha(app),sha(catalog),cover('v1.6.0',classic),cover('v1.7.0',modern),runtime].join('\n'))
+files['config.txt']=Buffer.from([version,filename,digest,sha(app),sha(catalog),cover('v1.6.0',classic),runtime].join('\n'))
 const payload=zipSync(files,{level:9})
 writeFileSync(join(scratch,'bundle.zip'),payload)
 const csc=join(process.env.WINDIR,'Microsoft.NET/Framework64/v4.0.30319/csc.exe')

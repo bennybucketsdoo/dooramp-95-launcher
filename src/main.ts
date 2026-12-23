@@ -1,22 +1,24 @@
+import { LauncherUpdates, running } from './launcher-updates'
 import { syncOnline } from './online'
-import { coverFor } from './covers'
+import { extractCover } from './covers'
+import { SharedSettings } from './shared-settings'
 import { Discovery } from './discovery'
-import { app, BrowserWindow, dialog, ipcMain, Menu, protocol, screen, session, shell } from 'electron'
+import { app, BrowserWindow, WebContentsView, dialog, ipcMain, Menu, protocol, screen, session, shell } from 'electron'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
+import { existsSync, readdirSync, statSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
 import { Library, Release } from './library'
 
-const testDir = !app.isPackaged && process.env.DOORAMP_TEST_PROFILE
-if(testDir) app.setPath('userData',resolve(testDir))
 app.setAppUserModelId('com.bennybucketsdoo.dooramp95.launcher')
 protocol.registerSchemesAsPrivileged([{scheme:'dooramp',privileges:{standard:true,secure:true}}])
 const profile=app.getPath('userData')
+const updates=new LauncherUpdates(profile)
+let launcherStatus='Checking launcher…',lastCheck=0,updating=false
 const prefsPath=join(profile,'launcher.json')
 const ui=join(__dirname,'../ui')
 const homeURL=pathToFileURL(join(ui,'index.html')).href
 const icon=join(ui,'icon.ico')
-const defaults={selected:'v1.7.0',width:960,height:720,fullscreen:false,dev:true,sounds:false,folder:'',homeW:1100,homeH:575}
+const defaults={selected:'v1.7.1',width:960,height:720,fullscreen:false,dev:true,sounds:false,folder:'',homeW:1100,homeH:575}
 let prefs={...defaults}
 let home:BrowserWindow,game:BrowserWindow|undefined,library:Library
 let checking=false,quitting=false
@@ -37,8 +39,8 @@ function snapshot(){
   const versions=library.list()
   const visible=versions.filter(v=>v.installed&&(prefs.dev||v.channel==='stable'))
   if(!visible.some(v=>v.id===prefs.selected)) prefs.selected=visible[0]?.id||''
-  const cover=prefs.selected?coverFor(prefs.selected,()=>library.read(prefs.selected)):'classic'
-  return {versions,prefs,version:app.getVersion(),sources,cover}
+  const cover=visible.find(v=>v.id===prefs.selected)?.sha256||''
+  return {versions,prefs,version:running,launcherStatus,sources,cover}
 }
 function restrict(w:BrowserWindow){
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}))
@@ -49,6 +51,69 @@ function restrict(w:BrowserWindow){
 function gameSession(v:Release){
   return session.fromPartition('persist:build-'+v.sha256)
 }
+const artworkCache=new Map<string,ReturnType<typeof extractCover>>()
+function serveArtwork(){
+  session.defaultSession.protocol.handle('dooramp',req=>{
+    const digest=/^dooramp:\/\/cover\/([a-f0-9]{64})$/.exec(req.url)?.[1]
+    if(!digest||req.method!=='GET')return new Response(null,{status:404})
+    const v=library.list().find(item=>item.installed&&item.sha256===digest)
+    if(!v)return new Response(null,{status:404})
+    try{
+      if(!artworkCache.has(digest)){
+        if(artworkCache.size>=3)artworkCache.delete(artworkCache.keys().next().value!)
+        artworkCache.set(digest,extractCover(library.read(v.id)))
+      }
+      const art=artworkCache.get(digest)
+      if(art)return new Response(new Uint8Array(art.bytes),{headers:{
+        'Content-Type':art.mime,'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=86400'
+      }})
+    }catch{ /* Leave the menu usable when a game is damaged. */ }
+    return new Response(null,{status:404})
+  })
+}
+const shared=new SharedSettings(profile)
+// Read a previous version's settings on upgrade, even if the user immediately
+// chooses a different game. Use a blank same-origin page, never the old game.
+async function migrateSettings(selected:string){
+  if(shared.initialized)return
+  const candidates=library.list().map(v=>{
+    const folder=join(profile,'Partitions','build-'+v.sha256,'Local Storage','leveldb')
+    let time=0
+    try{
+      for(const name of readdirSync(folder))if(/\.(log|ldb)$/.test(name))
+        time=Math.max(time,statSync(join(folder,name)).mtimeMs)
+    }catch{}
+    return {v,time}
+  }).filter(c=>c.time).sort((a,b)=>Number(b.v.id===selected)-Number(a.v.id===selected)||b.time-a.time)
+  for(const {v} of candidates){
+    if(shared.initialized||quitting)return
+    const ses=gameSession(v)
+    const reader=new WebContentsView({webPreferences:{session:ses,nodeIntegration:false,contextIsolation:true,sandbox:true}})
+    ses.protocol.handle('dooramp',()=>new Response('<!doctype html>',{headers:{'Content-Type':'text/html','Cache-Control':'no-store'}}))
+    try{
+      await reader.webContents.loadURL(gameURL)
+      const raw=await reader.webContents.executeJavaScript("localStorage.getItem('dooramp95.settings.v1')")
+      shared.seed(raw)
+    }catch{ /* Try the next available profile. */ }
+    finally{
+      reader.webContents.close()
+      ses.protocol.unhandle('dooramp')
+    }
+  }
+}
+
+function connectSettings(){
+  for(const mode of ['load','save']){
+    ipcMain.on('game-settings:'+mode,(event,raw)=>{
+      if(!game||game.isDestroyed()||event.sender!==game.webContents||
+        event.senderFrame!==game.webContents.mainFrame||event.senderFrame?.url!==gameURL){event.returnValue=false;return}
+      try{
+        event.returnValue=mode==='load'?shared.seed(raw):shared.save(raw)
+      }catch{event.returnValue=false;notify('Could not save shared game settings.')}
+    })
+  }
+}
+
 function displaySize(width:number,height:number,launcher=false){
   const work=(home?screen.getDisplayMatching(home.getBounds()):screen.getPrimaryDisplay()).workAreaSize
   const scale=Math.min(1,(work.width-18)/width,(work.height-46)/height)
@@ -73,7 +138,7 @@ async function play(v:Release){
   const size=displaySize(prefs.width,prefs.height)
   const w=game=new BrowserWindow({...size,icon,show:false,useContentSize:true,minWidth:480,minHeight:360,
     backgroundColor:'#03060e',title:"Dooramp '95   •   "+v.id,autoHideMenuBar:true,
-    webPreferences:{session:ses,nodeIntegration:false,sandbox:true,contextIsolation:true,webSecurity:true,devTools:!app.isPackaged}})
+    webPreferences:{session:ses,preload:join(__dirname,"game-preload.js"),nodeIntegration:false,sandbox:true,contextIsolation:true,webSecurity:true,devTools:!app.isPackaged}})
   restrict(w)
   w.on('page-title-updated',e=>e.preventDefault())
   let htmlFull=false
@@ -160,7 +225,21 @@ async function scanLocal(manual=false){
     return n
   }finally{localBusy=false}
 }
+async function checkLauncher(manual:boolean){
+  if(updating||(!manual&&Date.now()-lastCheck<15*60_000))return
+  updating=true
+  lastCheck=Date.now()
+  try{
+    const previous=launcherStatus
+    launcherStatus=await updates.check()
+    notify(previous!==launcherStatus&&launcherStatus.includes('reopen')?launcherStatus:'')
+  }catch{
+    launcherStatus='Could not verify launcher updates • retrying later'
+    notify('')
+  }finally{updating=false}
+}
 async function check(manual:boolean){
+  void checkLauncher(manual)
   if(checking){if(manual)notify('Already checking for new builds…');return}
   checking=true
   try{
@@ -229,16 +308,20 @@ async function command(action:string,arg:unknown){
       }
       break
     }
-    case 'reset':case 'remove':{
-      const v=entry(arg)
-      const reset=action==='reset'
-      const confirm=await dialog.showMessageBox(home,{type:'warning',buttons:['Cancel',reset?'Reset settings':'Remove'],defaultId:0,cancelId:0,
-        message:(reset?'Reset game settings for ':'Remove ')+v.id+'?',detail:reset?'Only this version’s saved preferences will be cleared.':'You can reinstall it offline. Saved preferences will be kept.'})
-      if(confirm.response===1){
-        if(reset)await gameSession(v).clearStorageData({storages:['localstorage']})
-        else library.remove(v.id)
-        notify(reset?'Game preferences reset.':'Removed from installed versions.')
+    case 'reset':{
+      const result=await dialog.showMessageBox(home,{type:'warning',buttons:['Cancel','Reset game settings'],defaultId:0,cancelId:0,
+        message:'Reset shared game settings?',detail:'All versions will use default game options on their next launch. Season saves and launcher settings stay intact.'})
+      if(result.response===1){
+        shared.save(null)
+        notify('Shared game settings reset.')
       }
+      break
+    }
+    case 'remove':{
+      const v=entry(arg)
+      const result=await dialog.showMessageBox(home,{type:'warning',buttons:['Cancel','Remove'],defaultId:0,cancelId:0,
+        message:'Remove '+v.id+'?',detail:'You can reinstall it offline. Saved preferences will be kept.'})
+      if(result.response===1){library.remove(v.id);notify('Removed from installed versions.')}
       break
     }
     case 'install':library.install(entry(arg).id);break
@@ -261,6 +344,8 @@ async function start(){
   }
   library=new Library(join(app.isPackaged?process.resourcesPath:app.getAppPath(),'games'),profile)
   openSources()
+  serveArtwork()
+  connectSettings()
   const size=displaySize(prefs.homeW,prefs.homeH,true)
   home=new BrowserWindow({...size,show:false,icon,minWidth:816,minHeight:470,useContentSize:true,title:"Dooramp '95 Launcher",
     backgroundColor:'#020714',webPreferences:{preload:join(__dirname,'preload.js'),sandbox:true,contextIsolation:true,nodeIntegration:false,devTools:!app.isPackaged}})
@@ -273,8 +358,10 @@ async function start(){
     if(e.sender!==home.webContents||e.senderFrame!==home.webContents.mainFrame||e.senderFrame.url!==homeURL)throw Error('Unauthorized window.')
     try{return {data:await command(action,arg)}}catch(err){return {error:(err as Error).message}}
   })
+  await migrateSettings(prefs.selected).catch(()=>{ /* Games can still supply existing preferences on launch. */ })
   await home.loadURL(homeURL)
   home.show()
+  try{updates.healthy()}catch{}
   void check(false)
   if(owner){
     home.on('focus',()=>{if(!game)void scanLocal()})
@@ -284,8 +371,5 @@ async function start(){
 }
 app.on('before-quit',()=>quitting=true)
 app.on('window-all-closed',()=>app.quit())
-if(!app.requestSingleInstanceLock())app.quit()
-else{
   app.on('second-instance',()=>{const w=game||home;if(w){if(w.isMinimized())w.restore();w.show();w.focus()}})
   app.whenReady().then(start).catch(e=>{dialog.showErrorBox('Dooramp Launcher',String(e));app.quit()})
-}

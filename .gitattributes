@@ -4,3 +4,4 @@ games/*.html binary
 *.json text eol=lf
 *.ts text eol=lf
 *.mjs text eol=lf
+*.asar binary

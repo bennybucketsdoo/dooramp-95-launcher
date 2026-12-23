@@ -1,27 +1,24 @@
-// The first release with David Anderegg is v1.7.0-alpha.5.
-// Compare numbers, including the alpha number, rather than sorting tags as text.
-export type Cover = 'classic' | 'david'
-export function versionCover(id:string):Cover|undefined {
-  if(/^playtest-/i.test(id))return 'classic'
-  const match=/^v?(\d+)\.(\d+)\.(\d+)(?:[-.]alpha[.-]?(\d+))?(?:$|[+.-])/i.exec(id)
-  if(!match)return undefined
-  const [,major,minor,patch,alpha]=match.map(Number)
-  if(major!==1)return major>1?'david':'classic'
-  if(minor!==7)return minor>7?'david':'classic'
-  if(patch>0)return 'david'
-  return alpha<5?'classic':'david'
-}
-
-// Local imports have hash-based IDs. Only inspect text, never parse the
-// imported document into the launcher or let it supply a resource URL.
-const imports=new Map<string,Cover>()
-export function coverFor(id:string,read:()=>Buffer):Cover{
-  const known=versionCover(id)??imports.get(id)
-  if(known)return known
-  try{
-    const embedded=read().toString('utf8').match(/\bv\d+\.\d+\.\d+(?:-alpha\.\d+)?/i)
-    const result=versionCover(embedded?.[0]??'')??'classic'
-    imports.set(id,result)
-    return result
-  }catch{return 'classic'}
+// Read embedded raster artwork only. Never load a game document or follow a
+// game-supplied URL in the launcher.
+export type Artwork={mime:string,bytes:Buffer}
+export function extractCover(html:Buffer):Artwork|undefined {
+  const source=html.toString('utf8')
+  const tag=Array.from(source.matchAll(/<img\b[^>]*>/gi)).find(m=>
+    /\sid\s*=\s*(?:"cover"|'cover'|cover(?=\s|>))/i.test(m[0]))?.[0]
+  const start=tag?.match(/\ssrc\s*=\s*["'](data:image\/[^"']+)["']/i)
+  const uri=tag?start?.[1]:source.match(/\.src\s*=\s*(?:new URL\(\s*)?["'](data:image\/[^"']+)["']/i)?.[1]
+  if(!uri||uri.length>16*1024*1024)return
+  const data=/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/]+={0,2})$/i.exec(uri)
+  if(!data)return
+  const bytes=Buffer.from(data[2],'base64')
+  const mime=data[1].toLowerCase()
+  if(bytes.length<32)return
+  if(mime==='image/png'){
+    if(bytes.toString('hex',0,8)!=='89504e470d0a1a0a'||bytes.toString('ascii',12,16)!=='IHDR')return
+    const w=bytes.readUInt32BE(16),h=bytes.readUInt32BE(20)
+    if(!w||!h||w>8192||h>8192||w*h>24000000)return
+  }
+  if(mime==='image/jpeg'&&bytes.readUInt16BE(0)!==0xffd8)return
+  if(mime==='image/webp'&&(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP'))return
+  return {mime,bytes}
 }

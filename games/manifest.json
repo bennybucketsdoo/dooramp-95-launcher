@@ -1,6 +1,16 @@
 {
   "versions": [
     {
+      "id": "v1.7.1",
+      "channel": "stable",
+      "date": "2026-12-18",
+      "size": 3572656,
+      "sha256": "17b167ab2efb140001887efc4445aaff0c278f18c79c1c09615121099965f733",
+      "file": "v1.7.1.html",
+      "changelog": "DOORAMP ’95 v1.7.1\n\nv1.7.1 corrects Cooper Armijo’s name on Jolly Jackracker. His number, ratings and appearance stay the same.\n\nWhat’s new since v1.6\n\nMOBILE CONTROLS\n• Turn your phone sideways to put the controls beside the court. In portrait they sit below it. Pick Small, Medium or Large in Options > Touch size.\n• Buttons change names as you play. Hold Drop through Pop Up to make the ball live. On defense, look for Block, Steal and Switch.\n• Tap Kick or lift your thumb from Release when the button turns green. Turn Shot timing off to hide the meter and glow.\n\nGAMEPLAY\n• Each play starts the League clock when the ball first touches the mat or springs. Ground contact outside pauses it. Airborne saves and wall rebounds keep time running.\n• CPU teammates give the ball carrier more room. Defenders spread out to cover passing lanes. Three-point headers are rarer, and Easy opponents react later and miss more often.\n\nPLAYERS AND CROWDS\n• All 58 players have individual looks, higher jersey collars, moving hair and new expressions. Watch their reactions to misses and calls. Open Team Photos to rotate or zoom in on any of the 15 rosters.\n• Eli Huntsman plants both hands for a last-second save at the edge of the mat. Find The Huntsman, Los Vatos and Frank’s FNPHTW in Replay Booth.\n• Fans react to lead changes and close saves. Listen for bigger cheers when the score is close in the fourth quarter or overtime.\n\nCOVER AND COURTS\n• David Anderegg takes the cover in his No. 9 BDT’s jersey.\n• All 15 domes have a full lower row of triangles. The goal opening and shot physics stay the same.\n• Look below the tractor on The Berry Farm for Money Down the Drain.",
+      "commit": "9b292249ebbe424d35b56a223dd5d0cddc940c78"
+    },
+    {
       "id": "v1.7.0",
       "channel": "stable",
       "date": "2026-12-18",
@@ -121,6 +131,16 @@
       "commit": "b390da10d5e446923c52fdbd87a865cce3c614c3"
     },
     {
+      "id": "v1.8.0-beta.1",
+      "channel": "beta",
+      "date": "2026-12-22",
+      "size": 3619676,
+      "sha256": "46d3ae3845ebc723b8d3a5212fdf411d40e37864cd115ea925176b346882d891",
+      "file": "v1.8.0-beta.1.html",
+      "changelog": "DOORAMP ’95 v1.8.0-beta.1\n\nNEW IN THIS BUILD\n• NDL News lands with a slap after each game. Read Sid's take on the result, including your Season simulations. Turn it off in Options > NDL News.\n• Press J + I or tap Bobble + Drop with a live ball for a self header worth 2. Clean headers off a teammate's pass still score 3.\n• Hold Space or Jump without the ball as you land on the mat or springs. Release to jump. A full 0.6-second charge adds 20% to your pumped takeoff speed.\n• The climbing dome has a rounder frame, sloping shoulders and a raised crown. Goal size and rebounds stay the same.\n• When Jack Baker's team loses, he throws a chair. His opponent ducks and the chair bounces off the mat. Try Chair Toss in Replay Booth > Celebrations.\n\nPLAYER RATINGS\n• All 39 roster spots on the 2025 and 2026 teams have new ratings. Pop Ups and Stamina remain provisional on the six undated teams.\n• Pop Ups replaces Passing and helps players reach knee and head pop-ups. Ball Control steadies passes on the move.\n• Shooting and Defense count twice toward OVR. Ball Control counts 1.5 times. Speed, Jump and Pop Ups count once each.\n• Stamina runs from 1 to 3 and affects fatigue and recovery. It stays separate from OVR.\n• Clean Header, Timed Kick and Drop-Kick now wait for takeoff when a player catches the ball during mat compression.\n\nSEASON MODE\n• All 15 teams compete in one league, including both Murray Mice rosters.\n• Choose your team, quarter length and CPU difficulty. Set your own starters and game plan.\n• Play 28 regular-season games, one home and one away against each opponent. Simulate individual games or take the court yourself.\n• Browse standings, your schedule and the playoff bracket. The top eight qualify for best-of-three quarterfinals and semifinals. Win three games in the finals to take the title.\n• Three local slots save completed games automatically in your browser.",
+      "commit": "d01c53ce07be6865ee260484261b914e67b98aa2"
+    },
+    {
       "id": "v1.7.0-beta.2",
       "channel": "beta",
       "date": "2026-12-18",
@@ -159,6 +179,26 @@
       "file": "v1.6.0-beta.1.html",
       "changelog": "Clear all 15 dome footprints and polish play and presentation for Beta 1",
       "commit": "b624e435a975d9925af659db6e52f6872d641785"
+    },
+    {
+      "id": "v1.8.0-alpha.2",
+      "channel": "alpha",
+      "date": "2026-12-22",
+      "size": 3596551,
+      "sha256": "f4502f29aaf4df6c419ec2892b2a17eb75ab917f5a52003274deab7e3c748538",
+      "file": "v1.8.0-alpha.2.html",
+      "changelog": "DOORAMP ’95 v1.8.0-alpha.2\n\nPLAYER RATINGS\n• All 39 roster spots on the 2025 and 2026 teams have new ratings. Pop Ups and Stamina remain provisional on the six undated teams.\n• Pop Ups replaces Passing and helps players reach knee and head pop-ups. Ball Control steadies passes on the move.\n• Shooting and Defense count twice toward OVR. Ball Control counts 1.5 times. Speed, Jump and Pop Ups count once each.\n• Stamina runs from 1 to 3 and affects fatigue and recovery. It stays separate from OVR.\n• Clean Header, Timed Kick and Drop-Kick now wait for takeoff when a player catches the ball during mat compression.\n\nSEASON MODE\n• All 15 teams compete in one league, including both Murray Mice rosters.\n• Choose your team, quarter length and CPU difficulty. Set your own starters and game plan.\n• Play 28 regular-season games, one home and one away against each opponent. Simulate individual games or take the court yourself.\n• Browse standings, your schedule and the playoff bracket. The top eight qualify for best-of-three quarterfinals and semifinals. Win three games in the finals to take the title.\n• Three local slots save completed games automatically in your browser.",
+      "commit": "0912f7cb1d1b282a0d32b9872b84ec26a0679f3e"
+    },
+    {
+      "id": "v1.8.0-alpha.1",
+      "channel": "alpha",
+      "date": "2026-12-20",
+      "size": 3595606,
+      "sha256": "bfa6b53e949af73a6af361009fd4a5c77fc48f4b31b2a0b9e484c27e2c53d983",
+      "file": "v1.8.0-alpha.1.html",
+      "changelog": "DOORAMP ’95 v1.8.0-alpha.1\n\nSEASON MODE\n• All 15 teams compete in one league, including both Murray Mice rosters.\n• Choose your team, quarter length and CPU difficulty. Set your own starters and game plan.\n• Play 28 regular-season games, one home and one away against each opponent. Simulate individual games or take the court yourself.\n• Browse standings, your schedule and the playoff bracket. The top eight qualify for best-of-three quarterfinals and semifinals. Win three games in the finals to take the title.\n• Three local slots save completed games automatically in your browser.",
+      "commit": "388c0608e3da830c40e4ac3ba655541778cc9b8a"
     },
     {
       "id": "v1.7.0-alpha.5",

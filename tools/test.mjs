@@ -25,7 +25,7 @@ try{
  await snap('home')
  const all=JSON.parse(readFileSync('games/manifest.json')).versions
  assert.equal(await home.locator('#version option').count(),all.length)
- assert.equal(await home.locator('#version').inputValue(),'v1.7.0')
+ assert.equal(await home.locator('#version').inputValue(),'v1.7.1')
  await home.locator('#versions').click()
  await snap('library')
  await home.locator('#dev').uncheck()
