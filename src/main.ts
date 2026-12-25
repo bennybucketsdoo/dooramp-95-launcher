@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { existsSync, readdirSync, statSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
 import { Library, Release } from './library'
+import { allowsSignal, gamePolicy, supportsRooms } from './room-access'
 
 app.setAppUserModelId('com.bennybucketsdoo.dooramp95.launcher')
 protocol.registerSchemesAsPrivileged([{scheme:'dooramp',privileges:{standard:true,secure:true}}])
@@ -122,17 +123,21 @@ function displaySize(width:number,height:number,launcher=false){
 async function play(v:Release){
   if(game||!v.installed)throw Error('Select an installed version.')
   const bytes=library.read(v.id)
+  const rooms=supportsRooms(v,bytes)
   const ses=gameSession(v)
   ses.setPermissionRequestHandler((_wc,perm,cb)=>cb(perm==='fullscreen'))
   ses.setPermissionCheckHandler((_wc,perm)=>perm==='fullscreen')
   ses.removeAllListeners('will-download')
   ses.on('will-download',event=>event.preventDefault())
-  ses.webRequest.onBeforeRequest((d,done)=>done({cancel:d.url!==gameURL && !d.url.startsWith('data:') && !d.url.startsWith('blob:')}))
+  ses.webRequest.onBeforeRequest((d,done)=>{
+    const internal=d.url===gameURL || d.url.startsWith('data:') || d.url.startsWith('blob:')
+    done({cancel:!internal && !allowsSignal(rooms,d.resourceType,d.url)})
+  })
   ses.protocol.handle('dooramp',req=>{
     if(req.url!==gameURL||req.method!=='GET')return new Response(null,{status:403})
     return new Response(new Uint8Array(bytes),{headers:{
       'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
-      'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      'Content-Security-Policy':gamePolicy(rooms)
     }})
   })
   const size=displaySize(prefs.width,prefs.height)

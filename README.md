@@ -1,4 +1,14 @@
-# Dooramp ’95 Launcher • Alpha 5
+# Dooramp ’95 Launcher • Alpha 6
+
+## Internet rooms
+
+In a compatible game, choose **Online → Host Game** and share the six-character code. Friends can choose **Online → Join Room** in the launcher, on the web or in the standalone game. Keep the hosting game window open. Only share codes with trusted friends because WebRTC connections can reveal your IP address to other players.
+
+The launcher permits the game's local match worker and secure Dooramp signaling at `wss://0.peerjs.com/peerjs`. This applies to online-capable official releases, previews discovered in the owner's project and the verified standalone v2.0 Alpha 3 playtest. Other HTML imports and older games retain their offline policy. Custom relay addresses require the browser game.
+
+Launcher and game updates arrive separately. In a launcher with signed updates, choose **Settings → Check now**, then close and reopen the launcher when the update is ready. Select a compatible game under **Versions**. Enable development builds for an alpha, or import the matching playtest HTML or ZIP.
+
+To test a live room in both directions with Chrome and a temporary launcher profile, run `node tools/verify-rooms.mjs "path/to/Dooramp 95.html"` after compiling. Add `--packaged` to test the unpacked Windows build.
 
 ## Open or send the launcher
 
@@ -32,7 +42,7 @@ The launcher remembers the selected game, display preferences and menu sound pre
 
 **Remove** takes a version out of the playable list and retains the offline payload and profile. **Install** restores access. **Settings → Reset shared game settings** resets game options for all versions on their next launch. Season saves and launcher display preferences stay intact. **Show file** locates the selected file. A portable build extracts bundled files into a temporary folder while running.
 
-**Import HTML or ZIP** accepts a trusted standalone HTML file or the official play and website ZIP packages. Use the playable package when sharing. A recognized game selects its existing entry. Other imports appear in Experimental with a short hash ID. Never run unknown HTML. Imported builds are sandboxed and blocked from ordinary network and file access.
+**Import HTML or ZIP** accepts a trusted standalone HTML file or the official play and website ZIP packages. Use the playable package when sharing. A recognized game selects its existing entry. Other imports appear in Experimental with a short hash ID. Never run unknown HTML. Imported builds remain sandboxed. Only the recognized playtest above has access to Internet rooms when imported directly.
 
 ## Automatic build discovery on the owner PC
 
@@ -48,7 +58,7 @@ Only the owner PC has `%APPDATA%\\dooramp-95-launcher\\owner.json`. Its fields a
 
 Send the starter ZIP once. Initial setup restores 36 tags through v1.8.0-beta.1 and the Summit and jersey variants. Earlier launchers need this one-time replacement to enable launcher updates and shared settings. The optional installer works the same way.
 
-At startup and every five minutes while idle, a player copy checks the public tags of [bennybucketsdoo/dooramp-95](https://github.com/bennybucketsdoo/dooramp-95/tags). Choose **Settings → Check now** to check immediately. Stable, alpha, beta and playtest tags are eligible. **Show development builds** controls visibility. The launcher keeps your current selection and previous versions, including removal preferences. Choose the new version when you want to play it. The game window stays offline.
+At startup and every five minutes while idle, a player copy checks the public tags of [bennybucketsdoo/dooramp-95](https://github.com/bennybucketsdoo/dooramp-95/tags). Choose **Settings → Check now** to check immediately. Stable, alpha, beta and playtest tags are eligible. **Show development builds** controls visibility. The launcher keeps your current selection and previous versions, including removal preferences. Choose the new version when you want to play it. Offline modes work without a connection.
 
 For each release, push a new tag such as `v1.8.0-alpha.1` or `v1.8.0` to the original game repository. Include a self-contained `Play/Dooramp 95.html` or `Release/Dooramp 95.html` and optionally `docs/Update log.txt` at that commit. The launcher reads GitHub's tag list, checks the commit and file tree, downloads the exact file from that commit over HTTPS and verifies its length and Git blob ID. It records a SHA-256 digest for offline play. Reusing a tag never replaces an installed game. A formal GitHub Release or an online owner PC is unnecessary. Branch-only builds stay out of the player auto-updater.
 
@@ -56,7 +66,7 @@ The game repository, its branches, tags and history are public. Keep personal ma
 
 ## Launcher updates
 
-Alpha 5 checks this repository's `updates/latest.json` at startup, every 15 minutes while idle and through **Settings → Check now**. Compatible updates download in the background. Reopen the launcher when the Settings screen says an update is ready. The launcher verifies the signed manifest, archive size and SHA-256 digest before staging an interface archive in the Windows profile. At startup it verifies that archive again. A failed first startup falls back on the next open. Internet access is optional after initial setup.
+Alpha 5 and later check this repository's `updates/latest.json` at startup, every 15 minutes while idle and through **Settings → Check now**. Compatible updates download in the background. Reopen the launcher when the Settings screen says an update is ready. The launcher verifies the signed manifest, archive size and SHA-256 digest before staging an interface archive in the Windows profile. At startup it verifies that archive again. A failed first startup falls back on the next open. Internet access is optional after initial setup.
 
 The installed app, full portable build and small starter use the same launcher profile. Alpha 4 and earlier need a new starter once. Changes to Electron, the bootstrap loader or Windows starter require redistributing a compatible starter. Keep the Windows binaries out of this repository.
 
@@ -83,7 +93,7 @@ Get-FileHash -Algorithm SHA256 -Path dist/*.exe
 
 The postdist step compiles the starter and replaces the top-level EXE. Run npm run postdist to regenerate the small EXE and Discord ZIP from an existing build. Run node tools/test.mjs --starter --all after first launch to check the downloaded runtime. The offline-entry script switches the top-level file to the full portable build if needed.
 
-Before building a new release, bump the version with `npm version --no-git-tag-version 1.0.0-alpha.6` or your intended version. Test the packaged app. The release owner can then run `npm run launcher-release` to sign the app archive and `node --test tools/launcher-updates.test.mjs` to verify it. Review the files and commit the new `updates/launcher-VERSION.asar` and `updates/latest.json` together with the matching source on main. Use a fresh version for every change. Pushing only the source does not activate an update. Never commit the local keys, build cache, profile or Windows installers.
+Before building a new release, bump the version with `npm version --no-git-tag-version 1.0.0-alpha.7` or your intended version. Test the packaged app. The release owner can then run `npm run launcher-release` to sign the app archive and `node --test tools/launcher-updates.test.mjs` to verify it. Review the files and commit the new `updates/launcher-VERSION.asar` and `updates/latest.json` together with the matching source on main. Use a fresh version for every change. Pushing only the source does not activate an update. Never commit the local keys, build cache, profile or Windows installers.
 
 For local game integration without GitHub, use `node tools/bundle.mjs "../../Dooramp live 95"`, then `node tools/publish.mjs "Private Updates"` on the owner PC. A release catalog records version ID, channel, date, changelog, filename, byte length, SHA-256 and commit. A detached Ed25519 signature covers the exact catalog bytes. The publisher refuses missing historical entries and changed files. Each new standalone release needs its own ID. Bundling refreshes the next installer; rebuilding is optional for existing testers connected to the feed.
 

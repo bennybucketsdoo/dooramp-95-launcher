@@ -58,17 +58,20 @@ test('owner launcher automatically detects changes while running',async()=>{
     const errors=[]
     w.on('pageerror',e=>errors.push(e.message))
     await w.waitForFunction(()=>document.querySelector('#latest')?.textContent==='v9.0.0-beta.1')
-    const count=await w.locator('#version option').count()
+    // The public tag feed can add real games during this test. Track the
+    // local fixture through discovery and promotion independently.
+    const localOptions='#version option[value^="v9.0.0-beta."]'
+    const count=await w.locator(localOptions).count()
     writeFileSync(play,draft.toString().replace('local build','another build'))
-    await w.waitForFunction(n=>document.querySelectorAll('#version option').length===n+1,count)
-    const latest=await w.locator('#version option').first().getAttribute('value')
+    await w.waitForFunction(([selector,n])=>document.querySelectorAll(selector).length===n+1,[localOptions,count])
+    const latest=await w.locator(localOptions+'[value*="-build."]').getAttribute('value')
     assert.ok(latest.includes('-build.'))
     await w.selectOption('#version',latest)
     commit()
     git('tag','v9.0.0-beta.2')
     await w.waitForFunction(()=>document.querySelector('#latest').textContent==='v9.0.0-beta.2')
     assert.equal(await w.locator('#version').inputValue(),'v9.0.0-beta.2')
-    assert.equal(await w.locator('#version option').count(),count+1)
+    assert.equal(await w.locator(localOptions).count(),count+1)
     assert.deepEqual(errors,[])
   }finally{await app.close()}
 })
